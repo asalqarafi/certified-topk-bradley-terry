@@ -1,0 +1,63 @@
+\section{Certified Auditing Algorithm}\label{sec:algorithm}
+
+\subsection{Branching on the first step}
+The certificates of Sections~\ref{sec:exact} and~\ref{sec:barrier} bound all perturbations at once from the original estimator. Their sharpness improves if the first step is enumerated exactly.
+
+\begin{Proposition}[First-step branching]\label{prop:branching}
+Let $m\ge1$. The set $S$ is stable at budget $m$ for $\mathcal D$ if and only if $G_S(\varnothing)>0$ and, for every item $f$ of $\mathcal D$, $S$ is stable at budget $m-1$ for $\mathcal D_{\{f\}}$.
+\end{Proposition}
+\begin{proof}
+A data set within $m$ steps of $\mathcal D$ is either $\mathcal D$ itself or lies within $m-1$ steps of some $\mathcal D_{\{f\}}$, because a non-empty perturbation contains a first step $f$ and the remaining steps form a perturbation of $\mathcal D_{\{f\}}$. Conversely every data set within $m-1$ steps of $\mathcal D_{\{f\}}$ is within $m$ steps of $\mathcal D$. Stability at a budget is a statement about the final data sets only, so the two families of statements coincide.
+\end{proof}
+The intermediate data set $\mathcal D_{\{f\}}$ may have no MLE even though later steps restore existence. In a three-player cycle with one win on each arc, reversing one arc destroys strong connectivity, and a second reversal on another arc can restore it. Proposition~\ref{prop:branching} remains exact in that case, but a child without an estimator has no centre for Theorem~\ref{thm:barrier}. The algorithm then does not certify the child and returns UNDECIDED; it never discards such a branch. For the ridge estimator every child has an estimator.
+
+\subsection{The audit procedure}
+Algorithm~\ref{alg:audit} combines the certificates with an explicit attack. The attack applies, at every round, the single step that minimises the refitted boundary margin among steps whose refit exists. It is a heuristic that only produces upper bounds. Its witness becomes a claim after the verifier proves the sign of the refitted gap.
+
+\begin{algorithm}[H]
+\caption{Certified top-$k$ audit at budget $m$.}\label{alg:audit}
+\begin{algorithmic}[1]
+\Require data $\mathcal D$, set $S$, $\lambda\ge0$, step $u$, budget $m$
+\State compute a candidate centre $\tilde\theta$; verify it with Lemma~\ref{lem:enclosure}; if the verified gap is not positive, return NOT A STRICT TOP-$k$
+\State compute $\kappa_{\mathrm{exist}}$ by Proposition~\ref{prop:exist} (reported, not used by the certificates)
+\For{$m'=1,2,\dots$} \Comment{certificates, cheapest first}
+  \State try Theorem~\ref{thm:t2b}; else Kleene iteration for~\eqref{eq:B2} and Theorem~\ref{thm:damage}; else Proposition~\ref{prop:branching} with Theorem~\ref{thm:damage} at $m'-1$ on every child
+  \State stop at the first $m'$ without a candidate certificate; let $m_{\mathrm{cert}}$ be the last success
+\EndFor
+\State re-check the certificate at $m_{\mathrm{cert}}$ with the verifier (Theorem~\ref{thm:verifier}); if it fails, decrease $m_{\mathrm{cert}}$
+\State greedy attack: $m_{\mathrm{att}}$ steps and a witness $F$; verify that some boundary gap of $\mathcal D_F$ is certainly $\le 0$ (strictly negative in the checks reported here)
+\If{$m\le m_{\mathrm{cert}}$} \Return STABLE with the certificate
+\ElsIf{$m\ge m_{\mathrm{att}}$ and the witness is verified} \Return UNSTABLE with $F$
+\Else \ \Return UNDECIDED
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+An instance is \emph{decided} when $m_{\mathrm{cert}}+1=m_{\mathrm{att}}$; then $\kappa_{\mathrm{rank}}(S)=m_{\mathrm{att}}$ exactly. The certificate searches stop at the first failure. A larger budget could in principle be certified after a failure, but $\kappa_{\mathrm{rank}}>m$ implies $\kappa_{\mathrm{rank}}>m-1$, so the first certified failure is reported as the bound.
+
+\subsection{Rigorous verification}\label{sec:verify}
+The producer of certificates runs in floating point. Its output (centres, barrier vectors, children) is treated as untrusted data and re-checked by an independent program in ball arithmetic~\cite{johansson2017arb} at 256 bits, with rational endpoints for all comparisons.
+
+\begin{Lemma}[Centre enclosure]\label{lem:enclosure}
+Let $\tilde\theta\in\mathbb R^n$ and $r=\nabla f_\lambda(\tilde\theta)$.
+\begin{enumerate}
+\item If $\lambda>0$, then $\|\hat\theta_\lambda-\tilde\theta\|_2\le\|r\|_2/\lambda$.
+\item Let $\lambda=0$, $\tilde\theta\in\mathcal H$, $P=I-\mathbf 1\mathbf 1^{\top}/n$ and $\varrho>0$. Let $L_{\mathrm{ball}}$ be the Laplacian with conductances $N_e\sigma'(|b_e^{\top}\tilde\theta|+\sqrt2\varrho)$. If $L_{\mathrm{ball}}\succeq\mu P$ for some $\mu>0$ and $\|Pr\|_2<\mu\varrho/2$, then the MLE exists, is unique, and satisfies $\|\hat\theta-\tilde\theta\|_2\le\|Pr\|_2/\mu<\varrho$.
+\end{enumerate}
+\end{Lemma}
+\begin{proof}
+(1) $f_\lambda$ is $\lambda$-strongly convex, so $(\tilde\theta-\hat\theta)^{\top}(r-0)\ge\lambda\|\tilde\theta-\hat\theta\|^2$; apply Cauchy--Schwarz.
+(2) For $h\in\mathcal H$ with $\|h\|\le\varrho$, $|b_e^{\top}h|\le\sqrt2\varrho$, and since $\sigma'$ decreases in $|x|$, $\nabla^2f_0(\tilde\theta+h)\succeq L_{\mathrm{ball}}\succeq\mu P$. Taylor's formula on the sphere $\|h\|=\varrho$ gives $f_0(\tilde\theta+h)-f_0(\tilde\theta)\ge-\|Pr\|\varrho+\mu\varrho^2/2>0$. The minimum of $f_0$ over the closed ball of $\mathcal H$ is therefore attained in its interior, where $P\nabla f_0=0$; by convexity it is a global minimiser on $\mathcal H$. The condition $L_{\mathrm{ball}}\succeq\mu P$ forces the comparison graph to be connected, so $f_0$ is strictly convex on $\mathcal H$ and the minimiser is unique. Strong monotonicity of the gradient on the segment from $\tilde\theta$ to $\hat\theta$, which lies in the ball, gives $\|Pr\|\,\|\tilde\theta-\hat\theta\|\ge\mu\|\tilde\theta-\hat\theta\|^2$.
+\end{proof}
+The matrix condition is checked exactly: with conductances rounded down to rationals, $L_{\mathrm{ball}}-\mu P\succeq0$ on $\mathbb R^n$ follows from positive definiteness of the rational matrix $L_{\mathrm{ball}}-\mu I+(\mu/n+1)\mathbf 1\mathbf 1^{\top}$, established by its leading principal minors. Lemma~\ref{lem:enclosure} does not presuppose existence of the MLE; it proves it.
+
+Given a ball $\|\hat\theta-\tilde\theta\|_2\le\delta$, every edge difference satisfies $|b_e^{\top}(\hat\theta-\tilde\theta)|\le\sqrt2\,\delta$. The verifier replaces $|\hat g_e|$ by the upper bound $|\tilde g_e|+\sqrt2\delta$ in all lower conductances~\eqref{eq:lower} and uses $\max\{0,|\tilde g_e|-\sqrt2\delta-D_e\}$ in the upper conductances, rounding conductances outward. All inverses are computed in ball arithmetic.
+
+\begin{Theorem}[Soundness of the verifier]\label{thm:verifier}
+Suppose the verifier accepts a STABLE claim at budget $m$, that is: (i) Lemma~\ref{lem:enclosure} gives an enclosure $\delta$; (ii) the supplied $D$ satisfies $\overline\Phi_m(D)\le D$, where $\overline\Phi_m$ is~\eqref{eq:phi} evaluated with the verifier's lower conductances and with upper endpoints of all resistances; and (iii) the left side of~\eqref{eq:D3}, with $\hat\theta_i-\hat\theta_j$ replaced by the lower endpoint of $\tilde\theta_i-\tilde\theta_j-\sqrt2\delta$ and all damages by upper endpoints, is certainly positive. Then $\kappa_{\mathrm{rank}}(S)>m$. The same holds for claims based on Theorem~\ref{thm:t2b}, and for Proposition~\ref{prop:branching} when the root and every child pass these checks. If the verifier accepts an UNSTABLE witness $F$, then the estimator of $\mathcal D_F$ exists and some boundary gap is negative, so $\kappa_{\mathrm{rank}}(S)\le|F|$.
+\end{Theorem}
+\begin{proof}
+By (i) the true centre lies in the ball, so the verifier's conductances are lower (respectively upper) bounds of the true $c^-_e(D)$ and $c^+_e(D)$. Lower conductances give a smaller Laplacian in the Loewner order and therefore larger effective resistances (Rayleigh monotonicity~\cite{doylesnell1984}), so $\Phi_m(D)\le\overline\Phi_m(D)\le D$ and Theorem~\ref{thm:barrier} applies. Any reference matrix is admissible in Lemma~\ref{lem:spectral}, and enlarged $\rho^+$, reduced $\rho^-$ only increase $\kappa$, so the verifier's damage values are upper bounds of those in Theorem~\ref{thm:damage}; the gap lower bound is a lower bound of the true gap. Every comparison is decided on certain signs of balls with rational endpoints, so rounding cannot reverse it. Theorem~\ref{thm:damage} and Proposition~\ref{prop:branching} conclude. For a witness, Lemma~\ref{lem:enclosure} applied to $\mathcal D_F$ proves existence and encloses the gap.
+\end{proof}
+
+Appendix~\ref{app:verifier} lists the inputs, checks and outputs of the verifier. No tolerance appears in Theorem~\ref{thm:verifier}. A ball that contains zero gives neither STABLE nor UNSTABLE. Exact ties in balanced schedules are handled by Theorem~\ref{thm:balanced} in integer arithmetic, not by the verifier.

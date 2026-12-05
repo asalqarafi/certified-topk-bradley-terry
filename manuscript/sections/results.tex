@@ -1,0 +1,120 @@
+\section{Computational Validation and Sports Case Studies}\label{sec:results}
+
+All computations below follow Algorithm~\ref{alg:audit} with Flip steps ($u=1$) unless stated otherwise, ridge parameter $\lambda=0.5$ where ridge is used, and $\rho=0$. Every STABLE claim and every UNSTABLE witness reported in this section was accepted by the verifier of Theorem~\ref{thm:verifier}; numbers that rest on floating point alone are marked as numerical observations. As in Figure~\ref{fig:flow}, T2b, T4 and T4+R denote the certificates of Theorem~\ref{thm:t2b}, of Theorems~\ref{thm:barrier} and~\ref{thm:damage}, and of the latter with Proposition~\ref{prop:branching}. Certified budgets are the largest $m$ found by the upward search of Algorithm~\ref{alg:audit}. The attack is greedy, so a gap between certificate and attack is a gap of the method or of the attack, not a statement about $\kappa_{\mathrm{rank}}$.
+
+\subsection{Random benchmark}
+The benchmark contains 200 instances, 100 for the MLE and 100 for the ridge estimator. Each has $n\in\{5,\dots,10\}$ players; each pair meets with probability $p\in[0.4,1]$, between $1$ and $g_{\max}\in\{3,\dots,20\}$ times; outcomes are Bernoulli draws from a BT model with strengths $\mathcal N(0,s^2)$, $s\in[0.5,2]$; and $k\in\{1,\dots,\min(4,n-1)\}$. Unregularised instances are redrawn until the MLE exists. Table~\ref{tab:bt14} and Figure~\ref{fig:decided} report the instances whose radius is decided, that is, the verified certificate and the verified witness differ by one step.
+
+\begin{table}[H]
+\caption{Random benchmark (200 instances). Decided: verified certificate at $m$ and verified witness of size $m+1$; nontrivial: witness size larger than one. Claims: instances with a STABLE claim at $m\ge1$, all accepted by the verifier. Every counted claim and witness is computer-certified; the counts themselves describe this benchmark. Theorem~\ref{thm:t2b} is used with $C$ taken over edges.\label{tab:bt14}}
+\begin{tabularx}{\textwidth}{lCCCC}
+\toprule
+& \multicolumn{2}{c}{\textbf{MLE (100; 43 nontrivial)}} & \multicolumn{2}{c}{\textbf{Ridge (100; 50 nontrivial)}}\\
+\textbf{Method} & \textbf{Claims} & \textbf{Decided (nontrivial)} & \textbf{Claims} & \textbf{Decided (nontrivial)}\\
+\midrule
+Theorem~\ref{thm:t2b} & 7 & 60 (3) & 17 & 52 (2)\\
+Theorem~\ref{thm:damage} & 10 & 65 (8) & 33 & 60 (10)\\
+Theorem~\ref{thm:damage} with Proposition~\ref{prop:branching} & 24 & 71 (14) & 50 & 82 (32)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_04_bt14_decided.pdf}
+\caption{Random benchmark: instances whose ranking radius is decided exactly by a verified certificate and a verified witness. Each counted radius is computer-certified; the frequencies are empirical observations on this benchmark. Branching (T4+R) decides 14 of 43 nontrivial MLE instances and 32 of 50 nontrivial ridge instances.\label{fig:decided}}
+\end{figure}
+
+All 100 witnesses in each regime were verified. Branching certifies a larger budget than the root certificate in 15 MLE and 31 ridge instances; in 6 and 22 of them, respectively, the larger budget closes the gap to the witness. The verified centre enclosures satisfy $\delta\le6.4\times10^{-11}$ in all 200 instances.
+
+For every ridge instance the explicit supersolution $\bar D=2mu/\lambda$ of Proposition~\ref{prop:fixedpoint} was verified at the certified budget (100 of 100). The downward iteration $D^{(r+1)}=\Phi_m(D^{(r)})$ from $\bar D$ stays a supersolution by monotonicity and stopped within 77 iterations. It certified the same budget as the Kleene iteration from zero in 98 instances. In the remaining two, the downward limit at $m=2$ has largest component $7.92$ and $7.83$, while the Kleene limit has $1.11$ and $0.37$; the damage test passes only with the smaller barrier. This is a numerical observation that $\Phi_m$ can have more than one fixed point (Figure~\ref{fig:fixedpoints}); the least fixed point is the useful one.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig_03_barrier_fixed_points.pdf}
+\caption{Two fixed points of the barrier operator (numerical observation; both limits are supersolutions, certified for the starting point by Proposition~\ref{prop:fixedpoint}). Ridge instance with $m=2$: the iteration from $0$ converges to the least fixed point, which certifies $m=2$; the iteration from $2mu/\lambda=8$ converges to a fixed point about seven times larger, with which the damage test fails.\label{fig:fixedpoints}}
+\end{figure}
+
+\subsection{Irregular schedules with many games}
+Balanced schedules are solved exactly by Corollary~\ref{cor:balancedradius}; the certificates are needed when the schedule is irregular. The second benchmark has $n\in\{8,12\}$ players, each pair meeting with probability $0.6$ between $5$ and $40$ times, strengths $\mathcal N(0,0.6^2)$ and $k\in\{1,2,3\}$; 60 instances per pair $(n,\lambda)$, budgets searched up to $80$. Table~\ref{tab:scale} sums the certified budgets over instances.
+
+\begin{table}[H]
+\caption{Irregular schedules. Every certified budget and witness is computer-certified; sums and counts are empirical observations on this benchmark. Sum of certified budgets over 60 instances, with decided/nontrivial-decided counts in parentheses, and sum of verified witness sizes. The median number of games is 392 for $n=8$ and 866 for $n=12$.\label{tab:scale}}
+\begin{tabularx}{\textwidth}{lCCCC}
+\toprule
+\textbf{Case} & \textbf{Theorem~\ref{thm:t2b}} & \textbf{Theorem~\ref{thm:damage}} & \textbf{With branching} & \textbf{Witnesses}\\
+\midrule
+$n=8$, MLE & 65 (22/5) & 94 (37/20) & 108 (42/25) & 214\\
+$n=8$, ridge & 70 (22/5) & 97 (38/21) & 114 (44/27) & 214\\
+$n=12$, MLE & 96 (16/3) & 130 (28/15) & 150 (39/26) & 293\\
+$n=12$, ridge & 98 (18/5) & 139 (34/21) & 154 (43/30) & 294\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Nontrivial instances number 43 for $n=8$ and 47 for $n=12$, in both regimes. The largest verified witness has 36 steps. Figure~\ref{fig:scale} plots certificate against witness for the ridge instances: the barrier certificate determines the radius in 72 of 120 instances and branching in 87, against 40 for the scalar certificate.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_05_irregular_scale.pdf}
+\caption{Irregular schedules, ridge, 120 instances (each point computer-certified; the distribution is an empirical observation). Certified budget against the size of the verified witness; marker area is proportional to the number of instances at the point. Points on the dashed line $m=\text{witness}-1$ have their radius determined.\label{fig:scale}}
+\end{figure}
+
+The cost per instance is dominated by branching, which refits once per item. With $n=12$ the medians of the search for the largest certified budget are $1.2$~ms (MLE) and $1.0$~ms (ridge) for Theorem~\ref{thm:t2b}, $15.5$ and $14.0$~ms for Theorem~\ref{thm:damage}, and $0.58$ and $0.50$~s with branching; the verifier needs a median of $1.6$ and $1.4$~s. Figure~\ref{fig:cpu} shows the costs on all 440 instances.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig_11_cpu_cost.pdf}
+\caption{CPU time per instance (one core, process time) for the producer of each certificate and for the greedy attack, on all 440 instances of both benchmarks (numerical measurement).\label{fig:cpu}}
+\end{figure}
+
+Figure~\ref{fig:verifier} shows what the verifier sees. All 440 centres were enclosed, with radii between $10^{-15.2}$ and $10^{-9.4}$, and every one of the 220 verified claims of Theorem~\ref{thm:damage} keeps a certified positive margin after $m$ steps.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_10_verifier_margins.pdf}
+\caption{The verifier on 440 instances (each enclosure and margin computer-certified). (\textbf{a}) Radius $\delta$ of the centre enclosure of Lemma~\ref{lem:enclosure}. (\textbf{b}) Certified lower bound of the margin~\eqref{eq:D3} after $m$ steps against the floating-point margin of the original data, for the 220 verified claims of Theorem~\ref{thm:damage}; all points lie strictly above zero and not above the diagonal.\label{fig:verifier}}
+\end{figure}
+
+\subsection{Existence and ranking radii}
+On 63 small instances ($n\in\{3,4,5\}$, 7 to 26 games) the minimum directed cut of Proposition~\ref{prop:exist} coincided with exhaustive enumeration of $\kappa_{\mathrm{exist}}$ in all cases. Exhaustive enumeration of $\kappa_{\mathrm{rank}}$, with floating-point refits, gave $\kappa_{\mathrm{rank}}<\kappa_{\mathrm{exist}}$ in 18 instances and $\kappa_{\mathrm{rank}}\ge\kappa_{\mathrm{exist}}$ in 45 (Figure~\ref{fig:exist}). Neither radius bounds the other, which is why the audit reports both.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/fig_09_existence_vs_rank.pdf}
+\caption{Existence radius (exact minimum directed cut, Proposition~\ref{prop:exist}) against ranking radius (exhaustive enumeration with floating-point refits, numerical observation) on 63 small instances. Labels give the number of instances at each point.\label{fig:exist}}
+\end{figure}
+
+\subsection{Premier League 2023--24: an exact balanced case}
+The English Premier League season 2023--24 is a double round robin of 20 clubs ($N_{ij}=2$), with draws. We use the half-point model of Proposition~\ref{prop:halfpoint}. By Theorem~\ref{thm:balanced} the BT order of both estimators is the order of points with a win worth one and a draw one half, and Corollary~\ref{cor:balancedradius} gives exact radii in integer arithmetic. The existence radius is $\kappa_{\mathrm{exist}}=13$ half points, so the MLE exists after every perturbation considered below. Figure~\ref{fig:epl} shows the table.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_06_epl_exact_radii.pdf}
+\caption{Premier League 2023--24 in half points (exact, proved by Corollary~\ref{cor:balancedradius}). Dashed lines mark the boundaries of the top-1, top-4 and top-17 sets (the last separates the three relegated clubs). For each boundary, the gap in half points and the exact radii $\kappa_{\le}$ (tie) and $\kappa_{<}$ (strict reversal) in half-point steps.\label{fig:epl}}
+\end{figure}
+
+The champion is tied by one half-point step: the draw between Manchester City and Arsenal becomes an Arsenal win, and both clubs reach 31 wins, a draw counting as one half. Two steps give a strict reversal; with the MLE and with ridge the verifier proves the reversed sign of $\hat\theta$. The top four is tied by one step (Aston Villa and Tottenham) and reversed by two. The relegation boundary needs five steps for a tie and six for a reversal (Brentford and Luton). On the full season the certificates are weaker than the exact radii: for $k=17$ they certify $2$ steps (Theorems~\ref{thm:t2b} and~\ref{thm:damage}) and $3$ with branching, for both estimators, against $\kappa_{\le}=5$.
+
+\subsection{Irregular schedules from real seasons}
+Real schedules are irregular before the season ends. We audit Major League Baseball 2023 after the first 810, 1620 and all 2430 games (Retrosheet game logs; $k\in\{1,3,6,12\}$; Flip steps), and the Premier League after 100, 190 and 280 matches (half-point steps; $k\in\{1,4,17\}$); 42 configurations with both estimators. Table~\ref{tab:sports} summarises the outcome and Figure~\ref{fig:sports} shows every configuration whose verified witness needs more than one step.
+
+\begin{table}[H]
+\caption{Public sports data with irregular schedules (each claim and witness computer-certified). In parentheses after the data: configurations and nontrivial configurations (witness of more than one step). Witnesses: verified attack witnesses. Method columns: decided configurations (nontrivial in parentheses). Two Premier League witnesses at 190 matches are exact ties in floating point and are reported as not verified.\label{tab:sports}}
+\begin{tabularx}{\textwidth}{lCCCC}
+\toprule
+\textbf{Data} & \textbf{Witnesses} & \textbf{Thm.~\ref{thm:t2b}} & \textbf{Thm.~\ref{thm:damage}} & \textbf{Branching}\\
+\midrule
+MLB 2023 (24; 8) & 24 & 22 (6) & 22 (6) & 23 (7)\\
+EPL 2023--24 (18; 9) & 16 & 9 (2) & 10 (3) & 14 (7)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_07_sports_brackets.pdf}
+\caption{Public sports data, the 17 configurations with a verified witness of more than one step (each bound and witness computer-certified). Markers show lower bounds on the ranking radius (certified budget plus one) for each certificate; crosses show the size of the verified witness. Where a lower bound meets the cross, the radius is determined.\label{fig:sports}}
+\end{figure}
+
+All 23 STABLE claims on sports data were verified. The clearest case is the leader of the BT ranking of all 30 clubs after 810 games (Tampa Bay Rays), with the ridge estimator. Theorem~\ref{thm:damage} certifies one step and branching certifies two; the greedy attack reverses the leader with three verified Flips, so $\kappa_{\mathrm{rank}}=3$ exactly, and only branching decides it. The certificate for $m=2$ is distributed as a file that contains the data, the candidate centre, and for each of the 388 first steps a candidate centre and a barrier vector on the 220 edges of the comparison graph. A stand-alone checker reads only that file and the verifier and accepts it in 118~s of CPU time.

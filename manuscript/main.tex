@@ -1,0 +1,67 @@
+%=================================================================
+% Mathematics (MDPI) article
+%=================================================================
+\documentclass[mathematics,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+\makeatletter
+\let\c@algorithm\relax
+\let\thealgorithm\relax
+\makeatother
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{amssymb}
+\DeclareMathOperator{\logit}{logit}
+
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+
+\Title{Electrical-Resistance Barrier Certificates for Adversarial Top-$k$ Stability in Bradley--Terry Models}
+
+\newcommand{\orcidauthorA}{0009-0007-5072-7004}
+\newcommand{\orcidauthorB}{0000-0002-3155-9216}
+\Author{Bassam Almogadwy $^{1,}$*\orcidA{} and Abdulrahman Alqarafi $^{2,}$*\orcidB{}}
+\AuthorNames{Bassam Almogadwy and Abdulrahman Alqarafi}
+\address{%
+$^{1}$ \quad Department of Artificial Intelligence and Data Science, College of Computer Science and Engineering, Taibah University, Madinah 42353, Saudi Arabia; bmogadwi@taibahu.edu.sa\\
+$^{2}$ \quad Department of Information Systems, College of Computer Science and Engineering, Taibah University, Madinah 42353, Saudi Arabia; asalqarafi@taibahu.edu.sa}
+\corres{Correspondence: bmogadwi@taibahu.edu.sa (B.A.); asalqarafi@taibahu.edu.sa (A.A.)}
+
+\abstract{How many results must change before the top-$k$ set of a Bradley--Terry ranking changes? We give certificates that answer this question for all perturbations within a budget of result changes at once, without enumerating them. The Fisher matrix of the Bradley--Terry likelihood is a weighted graph Laplacian. Using effective resistances, a maximum principle and the curvature of the logistic function, we prove that a vector of per-edge bounds satisfying a monotone fixed-point inequality controls every refit path; second-order damage bounds then certify the top-$k$ set. For the ridge estimator the inequality has an explicit solution, and iteration from zero reaches the least one. Exact branching on the first change, an explicit attack and an independent verifier in ball arithmetic, which also proves existence of the maximum-likelihood estimator, give an audit with three outputs: stable, unstable with a witness, or undecided. In balanced round robins the radii are exact and combinatorial, while guaranteed top-$t$ membership is coNP-complete by transfer of known elimination reductions. On irregular random schedules the barrier certificate determined the radius in 72 of 120 ridge instances, against 40 for a scalar curvature certificate. Major League Baseball and Premier League data illustrate the audit.}
+\keyword{Bradley--Terry model; ranking robustness; adversarial perturbation; effective resistance; graph Laplacian; certified computation; ball arithmetic; computational complexity}
+\MSC{62F07; 62J12; 05C50; 65G40; 68Q25}
+
+\begin{document}
+\input{sections/introduction}
+\input{sections/setting}
+\input{sections/exact}
+\input{sections/barrier}
+\input{sections/algorithm}
+\input{sections/complexity}
+\input{sections/results}
+\input{sections/discussion}
+
+\vspace{6pt}
+\authorcontributions{Conceptualization, B.A. and A.A.; methodology, B.A. and A.A.; software, B.A. and A.A.; validation, B.A. and A.A.; formal analysis, B.A. and A.A.; investigation, B.A. and A.A.; writing---original draft preparation, B.A. and A.A.; writing---review and editing, B.A. and A.A. Both authors contributed equally to this work. All authors have read and agreed to the published version of the manuscript.}
+\funding{This research received no external funding.}
+\institutionalreview{Not applicable.}
+\informedconsent{Not applicable.}
+\dataavailability{All data are public. Premier League 2023--24 results were obtained from football-data.co.uk (\url{https://www.football-data.co.uk/mmz4281/2324/E0.csv}). Major League Baseball 2023 results are the Retrosheet game logs (\url{https://www.retrosheet.org/gamelogs/index.html}, file gl2023). The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \url{https://www.retrosheet.org}. Random instances are generated from the seeds stated in the code. The code that produces and verifies all certificates, experiments and figures, including the certificate file of Section~\ref{sec:results}, is openly available at \url{https://github.com/asalqarafi/certified-topk-bradley-terry}.}
+\acknowledgments{During the preparation of this work, the authors used Claude (Anthropic) and ChatGPT (OpenAI) to assist with orchestration of the computations, code and drafting of the text. The authors checked every proof and every computation and take full responsibility for the content of this publication.}
+\conflictsofinterest{The authors declare no conflicts of interest.}
+\input{sections/appendix}
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\bibliography{references}
+\PublishersNote{}
+\end{adjustwidth}
+\end{document}

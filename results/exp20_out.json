@@ -1,0 +1,477 @@
+{
+ "model": "half-point steps, cost = sum 2|r'-r|",
+ "totals_halfpoints": {
+  "Man City": 63,
+  "Arsenal": 61,
+  "Liverpool": 58,
+  "Aston Villa": 48,
+  "Tottenham": 46,
+  "Chelsea": 45,
+  "Man United": 42,
+  "Newcastle": 42,
+  "West Ham": 38,
+  "Brighton": 36,
+  "Crystal Palace": 36,
+  "Bournemouth": 35,
+  "Everton": 35,
+  "Fulham": 34,
+  "Wolves": 33,
+  "Brentford": 29,
+  "Nott'm Forest": 27,
+  "Luton": 20,
+  "Burnley": 19,
+  "Sheffield United": 13
+ },
+ "rows": [
+  {
+   "k": 1,
+   "S": [
+    "Man City"
+   ],
+   "le": {
+    "kappa": 1,
+    "pair": [
+     "Man City",
+     "Arsenal"
+    ],
+    "witness_cost": 1,
+    "witness_totals": [
+     "31",
+     "31"
+    ],
+    "changed_matches": [
+     [
+      "Man City",
+      "Arsenal",
+      "1/2",
+      "0"
+     ]
+    ],
+    "bt": "exact tie W_i = W_j: theta_i = theta_j exactly by T3a (balanced N_ij = 2)"
+   },
+   "lt": {
+    "kappa": 2,
+    "pair": [
+     "Man City",
+     "Arsenal"
+    ],
+    "witness_cost": 2,
+    "witness_totals": [
+     "61/2",
+     "31"
+    ],
+    "changed_matches": [
+     [
+      "Burnley",
+      "Man City",
+      "0",
+      "1/2"
+     ],
+     [
+      "Man City",
+      "Arsenal",
+      "1/2",
+      "0"
+     ]
+    ],
+    "bt_rigorous_reversed_lam0.0": [
+     true,
+     "pair (12,0) certainly reversed"
+    ],
+    "bt_rigorous_reversed_lam0.5": [
+     true,
+     "pair (12,0) certainly reversed"
+    ]
+   }
+  },
+  {
+   "k": 4,
+   "S": [
+    "Arsenal",
+    "Aston Villa",
+    "Liverpool",
+    "Man City"
+   ],
+   "le": {
+    "kappa": 1,
+    "pair": [
+     "Aston Villa",
+     "Tottenham"
+    ],
+    "witness_cost": 1,
+    "witness_totals": [
+     "47/2",
+     "47/2"
+    ],
+    "changed_matches": [
+     [
+      "Tottenham",
+      "Aston Villa",
+      "0",
+      "1/2"
+     ]
+    ],
+    "bt": "exact tie W_i = W_j: theta_i = theta_j exactly by T3a (balanced N_ij = 2)"
+   },
+   "lt": {
+    "kappa": 2,
+    "pair": [
+     "Aston Villa",
+     "Chelsea"
+    ],
+    "witness_cost": 2,
+    "witness_totals": [
+     "23",
+     "47/2"
+    ],
+    "changed_matches": [
+     [
+      "Chelsea",
+      "Aston Villa",
+      "0",
+      "1"
+     ]
+    ],
+    "bt_rigorous_reversed_lam0.0": [
+     true,
+     "pair (1,6) certainly reversed"
+    ],
+    "bt_rigorous_reversed_lam0.5": [
+     true,
+     "pair (1,6) certainly reversed"
+    ]
+   }
+  },
+  {
+   "k": 17,
+   "S": [
+    "Arsenal",
+    "Aston Villa",
+    "Bournemouth",
+    "Brentford",
+    "Brighton",
+    "Chelsea",
+    "Crystal Palace",
+    "Everton",
+    "Fulham",
+    "Liverpool",
+    "Man City",
+    "Man United",
+    "Newcastle",
+    "Nott'm Forest",
+    "Tottenham",
+    "West Ham",
+    "Wolves"
+   ],
+   "le": {
+    "kappa": 5,
+    "pair": [
+     "Brentford",
+     "Luton"
+    ],
+    "witness_cost": 5,
+    "witness_totals": [
+     "12",
+     "12"
+    ],
+    "changed_matches": [
+     [
+      "Brentford",
+      "Tottenham",
+      "1/2",
+      "0"
+     ],
+     [
+      "Brentford",
+      "Luton",
+      "1",
+      "0"
+     ],
+     [
+      "Luton",
+      "Brentford",
+      "0",
+      "1"
+     ]
+    ],
+    "bt": "exact tie W_i = W_j: theta_i = theta_j exactly by T3a (balanced N_ij = 2)"
+   },
+   "lt": {
+    "kappa": 6,
+    "pair": [
+     "Brentford",
+     "Luton"
+    ],
+    "witness_cost": 6,
+    "witness_totals": [
+     "23/2",
+     "12"
+    ],
+    "changed_matches": [
+     [
+      "Brentford",
+      "Tottenham",
+      "1/2",
+      "0"
+     ],
+     [
+      "Fulham",
+      "Brentford",
+      "0",
+      "1/2"
+     ],
+     [
+      "Brentford",
+      "Luton",
+      "1",
+      "0"
+     ],
+     [
+      "Luton",
+      "Brentford",
+      "0",
+      "1"
+     ]
+    ],
+    "bt_rigorous_reversed_lam0.0": [
+     true,
+     "pair (3,11) certainly reversed"
+    ],
+    "bt_rigorous_reversed_lam0.5": [
+     true,
+     "pair (3,11) certainly reversed"
+    ]
+   }
+  }
+ ],
+ "certificates": [
+  {
+   "lam": 0.0,
+   "k": 1,
+   "t2b_all": {
+    "m": 0,
+    "cpu": 0.002288075000000056,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 3.247299999964426e-05
+   },
+   "t2b_edges": {
+    "m": 0,
+    "cpu": 0.0018171339999999425,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 1.2127999999833605e-05
+   },
+   "t4": {
+    "m": 0,
+    "cpu": 0.05097555400000031,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 3.1985999999761816e-05,
+    "iters": null
+   },
+   "t4_look1": {
+    "m": 0,
+    "cpu": 0.2975111540000004,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 3.349699999954936e-05
+   },
+   "t4_down": null
+  },
+  {
+   "lam": 0.0,
+   "k": 4,
+   "t2b_all": {
+    "m": 0,
+    "cpu": 0.0021559169999996186,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 2.3778000000085342e-05
+   },
+   "t2b_edges": {
+    "m": 0,
+    "cpu": 0.001730352000000046,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 1.3787999999514966e-05
+   },
+   "t4": {
+    "m": 0,
+    "cpu": 0.05897686899999943,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 3.1676000000757654e-05,
+    "iters": null
+   },
+   "t4_look1": {
+    "m": 0,
+    "cpu": 0.049723124000000674,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 3.349399999930114e-05
+   },
+   "t4_down": null
+  },
+  {
+   "lam": 0.0,
+   "k": 17,
+   "t2b_all": {
+    "m": 2,
+    "cpu": 0.0022981619999997704,
+    "rig": true,
+    "why": "ok",
+    "cpu_rig": 0.009480935000000024
+   },
+   "t2b_edges": {
+    "m": 2,
+    "cpu": 0.0022352020000004913,
+    "rig": true,
+    "why": "ok",
+    "cpu_rig": 0.009208294999999644
+   },
+   "t4": {
+    "m": 2,
+    "cpu": 0.27563088899999943,
+    "rig": true,
+    "why": "0.154393475745931",
+    "cpu_rig": 0.46019446300000055,
+    "iters": 19
+   },
+   "t4_look1": {
+    "m": 3,
+    "cpu": 43.552797663,
+    "rig": true,
+    "why": "ok",
+    "cpu_rig": 131.712287925
+   },
+   "t4_down": null
+  },
+  {
+   "lam": 0.5,
+   "k": 1,
+   "t2b_all": {
+    "m": 0,
+    "cpu": 0.0016697460000045794,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 2.3632999983647096e-05
+   },
+   "t2b_edges": {
+    "m": 0,
+    "cpu": 0.0016043779999961316,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 1.4387000021542917e-05
+   },
+   "t4": {
+    "m": 0,
+    "cpu": 0.053401687999979686,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 3.3619000021190004e-05,
+    "iters": null
+   },
+   "t4_look1": {
+    "m": 0,
+    "cpu": 0.10221124700001383,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 3.272199998605174e-05
+   },
+   "t4_down": {
+    "m": 0,
+    "cpu": 0.04752277400001503
+   }
+  },
+  {
+   "lam": 0.5,
+   "k": 4,
+   "t2b_all": {
+    "m": 0,
+    "cpu": 0.001616622000000234,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 1.2341000001470093e-05
+   },
+   "t2b_edges": {
+    "m": 0,
+    "cpu": 0.0014938889999882576,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 9.034000015617494e-06
+   },
+   "t4": {
+    "m": 0,
+    "cpu": 0.05444918999998549,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 3.184600001304716e-05,
+    "iters": null
+   },
+   "t4_look1": {
+    "m": 0,
+    "cpu": 0.020913194999991447,
+    "rig": true,
+    "why": "m=0",
+    "cpu_rig": 3.166700000178935e-05
+   },
+   "t4_down": {
+    "m": 0,
+    "cpu": 0.05051855700000374
+   }
+  },
+  {
+   "lam": 0.5,
+   "k": 17,
+   "t2b_all": {
+    "m": 2,
+    "cpu": 0.0016590740000026472,
+    "rig": true,
+    "why": "ok",
+    "cpu_rig": 0.008866608999994696
+   },
+   "t2b_edges": {
+    "m": 2,
+    "cpu": 0.0018009040000208643,
+    "rig": true,
+    "why": "ok",
+    "cpu_rig": 0.008298252999992428
+   },
+   "t4": {
+    "m": 2,
+    "cpu": 0.215686656999992,
+    "rig": true,
+    "why": "0.14966922470715646",
+    "cpu_rig": 0.3729890640000235,
+    "iters": 16
+   },
+   "t4_look1": {
+    "m": 3,
+    "cpu": 38.52167068099999,
+    "rig": true,
+    "why": "ok",
+    "cpu_rig": 118.52686643300001
+   },
+   "t4_down": {
+    "m": 2,
+    "cpu": 0.24086437099998648,
+    "rig": true,
+    "why": "0.14966925528274774",
+    "iters": 18,
+    "start": 4.0,
+    "hist_max": [
+     4.0,
+     2.9547197152944196,
+     1.7212845059890436,
+     0.7428726826827313,
+     0.45204633554511403,
+     0.4035046553495435,
+     0.395430046791396
+    ],
+    "explicit_supersolution_rig": true,
+    "max_rel_diff_down_vs_up": 1.0033780256338028e-06
+   }
+  }
+ ]
+}

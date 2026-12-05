@@ -1,0 +1,21 @@
+\appendixtitles{yes}
+\appendixstart
+\appendix
+\section[\appendixname~\thesection]{Specification of the Verifier}\label{app:verifier}
+
+The verifier is a separate program that imports no code from the producer. It uses ball arithmetic~\cite{johansson2017arb} at 256 bits and converts ball endpoints to exact rationals for every comparison.
+
+\paragraph{Inputs.} The schedule $N$ and win matrix $w$ (integers or half-integers), $\lambda$, $u$, the set $S$, the budget $m$, and untrusted candidates: a centre $\tilde\theta$, a hint $\mu$ for the smallest non-zero eigenvalue (MLE only), a barrier vector $D$ indexed by edges, and, for branching, a candidate centre and barrier for every item.
+
+\paragraph{Checks for a STABLE claim.}
+\begin{enumerate}
+\item Centre: compute $r=\nabla f_\lambda(\tilde\theta)$ in ball arithmetic. Ridge: $\delta=\overline{\|r\|}/\lambda$. MLE: set $\mu$ to half the hint (a rational), $\varrho=4\overline{\|r\|}/\mu$, round the ball conductances down to rationals, and check $L_{\mathrm{ball}}-\mu I+(\mu/n+1)\mathbf 1\mathbf 1^{\top}\succ0$ by exact leading principal minors; then $\delta=\overline{\|r\|}/\mu$ (Lemma~\ref{lem:enclosure}).
+\item Conductances: lower bounds $c^-_e$ from $\sigma'$ evaluated at the upper endpoint of $|\tilde g_e|+\sqrt2\delta+D_e$, upper bounds $c^+_e$ at the lower endpoint of $\max\{0,|\tilde g_e|-\sqrt2\delta-D_e\}$, both rounded outward to rationals.
+\item Barrier: invert $H^-(D)$ in ball arithmetic, take upper endpoints of all resistances, sum the $m$ largest values $\min\{R^-_e,R^-_f\}$ with capacities in exact rationals, and require $u\cdot(\text{sum})\le D_e$ for every edge.
+\item Damage: reference conductances $c^{\mathrm{ref}}_e=N_e\sigma'(\tilde g_e)$ rounded to doubles; $\rho^-\le\min\{1,\min_e c^-_e/c^{\mathrm{ref}}_e\}$, $\rho^+\ge\max\{1,\max_e c^+_e/c^{\mathrm{ref}}_e\}$ and $\kappa$ as upper endpoints; $d_{ij,f}$ as in Theorem~\ref{thm:damage} with upper endpoints; require that the lower endpoint of $\tilde g_{ij}-\sqrt2\delta-u\sum_{m}d_{ij,f}$ is positive for every $i\in S$, $j\notin S$.
+\item Branching: check the root gap with item 1 and certainly positive sign; enumerate all items itself, apply each, and run items 1--4 on the child with budget $m-1$ (or only the gap check when $m-1=0$). A missing child is a failure.
+\end{enumerate}
+
+\paragraph{Checks for a witness.} Apply the perturbation, enclose the centre of the perturbed data by item 1 (which for the MLE also proves existence), and require that some boundary gap has a certainly negative upper endpoint.
+
+\paragraph{Outputs.} VERIFIED (all checks of a STABLE claim pass), COUNTEREXAMPLE VERIFIED (a witness passes), and UNVERIFIED otherwise. A margin whose ball contains zero, a failed positive-definiteness test, or a missing branch gives UNVERIFIED; no tolerance is used. Exact ties occur in balanced schedules and are decided only in integer arithmetic by Theorem~\ref{thm:balanced}.

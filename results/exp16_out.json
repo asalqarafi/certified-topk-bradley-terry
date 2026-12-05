@@ -1,0 +1,139 @@
+{
+ "balanced_double_rr": true,
+ "totals_halfpoints": {
+  "Man City": 63,
+  "Arsenal": 61,
+  "Liverpool": 58,
+  "Aston Villa": 48,
+  "Tottenham": 46,
+  "Chelsea": 45,
+  "Man United": 42,
+  "Newcastle": 42,
+  "West Ham": 38,
+  "Brighton": 36,
+  "Crystal Palace": 36,
+  "Bournemouth": 35,
+  "Everton": 35,
+  "Fulham": 34,
+  "Wolves": 33,
+  "Brentford": 29,
+  "Nott'm Forest": 27,
+  "Luton": 20,
+  "Burnley": 19,
+  "Sheffield United": 13
+ },
+ "rows": [
+  {
+   "k": 1,
+   "S": [
+    "Man City"
+   ],
+   "gap_halfpoints": 2,
+   "kappa_tie": 1,
+   "tie_pair": [
+    "Man City",
+    "Arsenal"
+   ],
+   "tie_bruteforce_le2": 1,
+   "kappa_strict": 2,
+   "strict_pair": [
+    "Man City",
+    "Arsenal"
+   ],
+   "strict_bruteforce_le2": 2
+  },
+  {
+   "k": 4,
+   "S": [
+    "Arsenal",
+    "Aston Villa",
+    "Liverpool",
+    "Man City"
+   ],
+   "gap_halfpoints": 2,
+   "kappa_tie": 1,
+   "tie_pair": [
+    "Aston Villa",
+    "Tottenham"
+   ],
+   "tie_bruteforce_le2": 1,
+   "kappa_strict": 2,
+   "strict_pair": [
+    "Aston Villa",
+    "Chelsea"
+   ],
+   "strict_bruteforce_le2": 2
+  },
+  {
+   "k": 17,
+   "S": [
+    "Burnley",
+    "Luton",
+    "Sheffield United"
+   ],
+   "gap_halfpoints": 7,
+   "kappa_tie": 5,
+   "tie_pair": [
+    "Brentford",
+    "Luton"
+   ],
+   "tie_bruteforce_le2": null,
+   "kappa_strict": 6,
+   "strict_pair": [
+    "Brentford",
+    "Luton"
+   ],
+   "strict_bruteforce_le2": null
+  }
+ ],
+ "k1_single_steps_creating_tie_or_worse": [
+  [
+   "Man City",
+   "Arsenal",
+   62,
+   62
+  ]
+ ],
+ "k1_discrepancy_float": [
+  {
+   "lam": 0.0,
+   "step": [
+    "Man City",
+    "Arsenal"
+   ],
+   "tol": 1e-10,
+   "float_margin": 0.0
+  },
+  {
+   "lam": 0.0,
+   "step": [
+    "Man City",
+    "Arsenal"
+   ],
+   "tol": 1e-12,
+   "float_margin": 0.0
+  },
+  {
+   "lam": 0.5,
+   "step": [
+    "Man City",
+    "Arsenal"
+   ],
+   "tol": 1e-10,
+   "float_margin": -4.440892098500626e-16,
+   "enclosure_radius_l2": 2.104924326052339e-07,
+   "float_margin_sign_certified": false
+  },
+  {
+   "lam": 0.5,
+   "step": [
+    "Man City",
+    "Arsenal"
+   ],
+   "tol": 1e-12,
+   "float_margin": 6.661338147750939e-16,
+   "enclosure_radius_l2": 1.4037384625018755e-14,
+   "float_margin_sign_certified": false
+  }
+ ]
+}

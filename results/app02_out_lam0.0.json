@@ -1,0 +1,154 @@
+[
+ {
+  "G": 100,
+  "k": 1,
+  "S_names": [
+   "Tottenham"
+  ],
+  "margin": 0.4840788696656433,
+  "certified_steps": 0,
+  "first_order_steps": 1,
+  "greedy_attack_steps": 1
+ },
+ {
+  "G": 100,
+  "k": 4,
+  "S_names": [
+   "Tottenham",
+   "Arsenal",
+   "Liverpool",
+   "Man City"
+  ],
+  "margin": 0.4223021317692177,
+  "certified_steps": 0,
+  "first_order_steps": 1,
+  "greedy_attack_steps": 2
+ },
+ {
+  "G": 100,
+  "k": 17,
+  "S_names": [
+   "Burnley",
+   "Luton",
+   "Sheffield United"
+  ],
+  "margin": 0.5829065227348427,
+  "certified_steps": 0,
+  "first_order_steps": 2,
+  "greedy_attack_steps": 2
+ },
+ {
+  "G": 190,
+  "k": 1,
+  "S_names": [
+   "Liverpool"
+  ],
+  "margin": 0.29700132375237365,
+  "certified_steps": 0,
+  "first_order_steps": 1,
+  "greedy_attack_steps": 1
+ },
+ {
+  "G": 190,
+  "k": 4,
+  "S_names": [
+   "Liverpool",
+   "Arsenal",
+   "Man City",
+   "Aston Villa"
+  ],
+  "margin": 0.2797747247190743,
+  "certified_steps": 0,
+  "first_order_steps": 2,
+  "greedy_attack_steps": 2
+ },
+ {
+  "G": 190,
+  "k": 17,
+  "S_names": [
+   "Burnley",
+   "Luton",
+   "Sheffield United"
+  ],
+  "margin": 0.2656158459461808,
+  "certified_steps": 0,
+  "first_order_steps": 2,
+  "greedy_attack_steps": 2
+ },
+ {
+  "G": 280,
+  "k": 1,
+  "S_names": [
+   "Liverpool"
+  ],
+  "margin": 0.15222087947319496,
+  "certified_steps": 0,
+  "first_order_steps": 1,
+  "greedy_attack_steps": 1
+ },
+ {
+  "G": 280,
+  "k": 4,
+  "S_names": [
+   "Liverpool",
+   "Man City",
+   "Arsenal",
+   "Tottenham"
+  ],
+  "margin": 0.1193231108630014,
+  "certified_steps": 0,
+  "first_order_steps": 1,
+  "greedy_attack_steps": 1
+ },
+ {
+  "G": 280,
+  "k": 17,
+  "S_names": [
+   "Burnley",
+   "Luton",
+   "Sheffield United"
+  ],
+  "margin": 0.31014142450557824,
+  "certified_steps": 1,
+  "first_order_steps": 2,
+  "greedy_attack_steps": 2
+ },
+ {
+  "G": 380,
+  "k": 1,
+  "S_names": [
+   "Man City"
+  ],
+  "margin": 0.17499888476909597,
+  "certified_steps": 0,
+  "first_order_steps": 1,
+  "greedy_attack_steps": 1
+ },
+ {
+  "G": 380,
+  "k": 4,
+  "S_names": [
+   "Man City",
+   "Arsenal",
+   "Liverpool",
+   "Aston Villa"
+  ],
+  "margin": 0.1210917193301122,
+  "certified_steps": 0,
+  "first_order_steps": 1,
+  "greedy_attack_steps": 1
+ },
+ {
+  "G": 380,
+  "k": 17,
+  "S_names": [
+   "Burnley",
+   "Luton",
+   "Sheffield United"
+  ],
+  "margin": 0.45685550403392816,
+  "certified_steps": 2,
+  "first_order_steps": 5,
+  "greedy_attack_steps": 5
+ }
+]

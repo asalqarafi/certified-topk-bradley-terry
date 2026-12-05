@@ -1,0 +1,78 @@
+\section{Exact Structure of a Refit}\label{sec:exact}
+
+This section collects exact statements used by the certificates. Throughout, $\hat\theta=\hat\theta(\mathcal D)$ is the estimator of the original data and $H=H(\hat\theta)$.
+
+\begin{Proposition}[Ellipsoidal characterisation]\label{prop:ellipsoid}
+Let $\mathcal D'$ be a data set whose estimator exists, $H'=H(\hat\theta(\mathcal D'))$, and $\mathcal E_\rho(\mathcal D')=\{\hat\theta(\mathcal D')+h:\ h\in\mathcal H,\ h^{\top}H'h\le\rho^2\}$. Then
+\[
+\min_{\theta\in\mathcal E_\rho(\mathcal D')}(\theta_i-\theta_j)=\hat\theta_i(\mathcal D')-\hat\theta_j(\mathcal D')-\rho\sqrt{R_{ij}(H')}.
+\]
+Consequently $S$ is the strict top-$k$ set of every $\theta\in\mathcal E_\rho(\mathcal D_F)$ for every admissible $F$ with $|F|\le m$ and $E(F)$ if and only if $\kappa_{\mathrm{rank}}(S)>m$.
+\end{Proposition}
+\begin{proof}
+For $h\in\mathcal H$, the Cauchy--Schwarz inequality in the inner product of $H'$ gives
+\[
+|b_{ij}^{\top}h|\le\sqrt{b_{ij}^{\top}H'^{-1}b_{ij}}\;\sqrt{h^{\top}H'h},
+\]
+so the minimum is at least the stated value. For $\rho>0$ it is attained at $h=-\rho H'^{-1}b_{ij}/\sqrt{R_{ij}(H')}$; for $\rho=0$ only $h=0$ is admissible. The set $S$ is the strict top-$k$ set of all points of the ellipsoid exactly when every boundary minimum is positive, which is $G_S(F)>0$.
+\end{proof}
+
+The region $\mathcal E_\rho$ is a deterministic parameter region attached to each perturbed data set; no frequentist coverage is attributed to it.
+
+\begin{Theorem}[Maximum principle for one step]\label{thm:maxprinciple}
+Let $\mathcal D'$ arise from $\mathcal D$ by one step of size $u$ from $a$ to $b$, let both estimators exist and $d=\hat\theta(\mathcal D')-\hat\theta(\mathcal D)$. Then $d_b=\max_v d_v\ge0$ and $d_a=\min_v d_v\le0$, with $d_b>d_a$. The same holds for the ridge estimator, $\lambda>0$.
+\end{Theorem}
+\begin{proof}
+Stationarity of both fits and the fundamental theorem of calculus give $\bar H d=u\,b_{ba}$ with $\bar H=\int_0^1H(\hat\theta+td)\,dt=\bar L+\lambda I$, where $\bar L$ is a Laplacian with positive conductances $\bar c$ on the connected comparison graph. At a vertex $v\notin\{a,b\}$, $(\lambda+\sum_z\bar c_{vz})d_v=\sum_z\bar c_{vz}d_z$, so $d_v$ is a weighted average of its neighbours (shrunk towards $0$ if $\lambda>0$) and cannot be a strict positive maximum or a strict negative minimum unless all neighbours share the value; propagating along the connected graph places the maximum at $b$, where $(\bar Hd)_b=u>0$, and the minimum at $a$. For $\lambda=0$, $\mathbf 1^{\top}d=0$ forces $\max d\ge0\ge\min d$; for $\lambda>0$ summing the equations gives $\lambda\mathbf 1^{\top}d=0$. The source is non-zero, so $d$ is not constant.
+\end{proof}
+
+\begin{Proposition}[Existence radius]\label{prop:exist}
+Let the MLE of $\mathcal D$ exist and consider unit steps on integer data ($u=1$). Let $c(U)=\sum_{i\in U,\,j\notin U}w_{ij}$ be the number of wins leaving $U$. Then
+\[
+\kappa_{\mathrm{exist}}=\min_{\varnothing\ne U\subsetneq[n]}c(U),
+\]
+and it is computable by $2(n-1)$ maximum-flow computations.
+\end{Proposition}
+\begin{proof}
+If $F$ destroys strong connectivity, some proper non-empty $U$ has no outgoing win after $F$, so all $c(U)$ outgoing wins were reversed, one per step: $|F|\ge c(U)$. Conversely, reversing the $c(U^*)$ wins leaving a minimising $U^*$ leaves $U^*$ without outgoing arcs, so the MLE ceases to exist. A minimum directed cut is found by fixing a vertex $s$ and computing $\min_t\{\text{maxflow}(s,t),\text{maxflow}(t,s)\}$.
+\end{proof}
+
+\begin{Proposition}[Range bound]\label{prop:range}
+If the directed win graph is strongly connected and every arc carries weight at least $a>0$, then $\max_i\hat\theta_i-\min_i\hat\theta_i\le M\log2/a$, where $M=\sum_{i<j}N_{ij}$.
+\end{Proposition}
+\begin{proof}
+Let $u$ and $v$ attain the minimum and the maximum of $\hat\theta$ and let $u=v_0\to\cdots\to v_r=v$ be a simple directed path. Each arc $v_{s-1}\to v_s$ contributes to the negative log-likelihood at least $a\log(1+e^{\hat\theta_{v_s}-\hat\theta_{v_{s-1}}})\ge a(\hat\theta_{v_s}-\hat\theta_{v_{s-1}})_+$, and these contributions are distinct terms of the loss. Hence the loss at $\hat\theta$ is at least $a(\hat\theta_v-\hat\theta_u)$; it is at most the loss at $0$, which is $M\log2$.
+\end{proof}
+
+\subsection{A global curvature certificate}
+\begin{Lemma}[Curvature of the logistic weight]\label{lem:curv}
+$\sigma'(x+v)\ge e^{-|v|}\sigma'(x)$ for all $x,v\in\mathbb R$.
+\end{Lemma}
+\begin{proof}
+$\frac{d}{dx}\log\sigma'(x)=1-2\sigma(x)\in(-1,1)$.
+\end{proof}
+Lemma~\ref{lem:curv} is the scalar form of the generalised self-concordance of the logistic loss~\cite{bach2010}. Combined with effective resistances it gives a certificate in one line of arithmetic.
+
+\begin{Theorem}[Scalar curvature certificate]\label{thm:t2b}
+Let $B$ be positive definite on $\mathcal H$ with $B\preceq H(\hat\theta)$, $R^B_{xy}=b_{xy}^{\top}B^{-1}b_{xy}$, $C=\max_{\{x,y\}\in E}\sqrt{R^B_{xy}}$, and let $A_m$ be the sum of the $m$ largest values $u\sqrt{R^B_{xy}}$ over items, counted with their capacities. If $CA_m<1$, then for every perturbation $F$ with $|F|\le m$ whose estimator exists, $\delta=\hat\theta(\mathcal D_F)-\hat\theta$ satisfies
+\[
+\sqrt{\delta^{\top}B\delta}\le\Psi(A_m):=-\frac{\log(1-CA_m)}{C},\qquad H(\hat\theta(\mathcal D_F))\succeq(1-CA_m)B,
+\]
+and $S$ is stable at budget $m$ if $\hat\theta_i-\hat\theta_j>\sqrt{R^B_{ij}}\,\bigl[\Psi(A_m)+\rho/\sqrt{1-CA_m}\bigr]$ for all $i\in S$, $j\notin S$.
+\end{Theorem}
+\begin{proof}
+Let $x=\sqrt{\delta^{\top}B\delta}$ and $v=\Delta W$, the change of totals, so that $\nabla f_\lambda(\hat\theta+\delta)-\nabla f_\lambda(\hat\theta)=v$. By Cauchy--Schwarz $|b_e^{\top}\delta|\le\sqrt{R^B_e}\,x\le Cx$ on every edge, and Lemma~\ref{lem:curv} gives $H(\hat\theta+t\delta)\succeq e^{-tCx}H(\hat\theta)\succeq e^{-tCx}B$ (the term $\lambda I$ is unaffected). Then
+$x\,A_m\ge\delta^{\top}v=\int_0^1\delta^{\top}H(\hat\theta+t\delta)\delta\,dt\ge x^2(1-e^{-Cx})/(Cx)$, using $\|v\|_{B^{-1}}\le\sum_{f\in F}u\sqrt{R^B_f}\le A_m$. Hence $1-e^{-Cx}\le CA_m<1$ and $x\le\Psi(A_m)$; the Hessian bound follows from the same inequality at $t=1$. Finally $b_{ij}^{\top}\hat\theta(\mathcal D_F)\ge b_{ij}^{\top}\hat\theta-\sqrt{R^B_{ij}}\,x$ and $R_{ij}(H(\hat\theta(\mathcal D_F)))\le R^B_{ij}/(1-CA_m)$, and Proposition~\ref{prop:ellipsoid} concludes.
+\end{proof}
+
+The first-order (influence) approximation replaces the refit by $\hat\theta+H^{-1}\Delta W$. It can certify a set that one step breaks, with an estimator that exists before and after the step.
+
+\begin{Example}[One step defeats the first-order test]\label{ex:oneflip}
+Three players $A,B,C$; $A$ and $B$ meet ten times and $B$ wins two; $A$ and $C$ meet ninety times and $C$ wins ten; $B$ and $C$ do not meet. The comparison graph is a star, so the MLE is explicit: $\hat\theta_B-\hat\theta_A=\operatorname{logit}(2/10)$ and $\hat\theta_C-\hat\theta_A=\operatorname{logit}(10/90)$. For $S=\{A,B\}$ the binding gap is $\hat\theta_B-\hat\theta_C=\log 2$. The first-order damage of the worst single Flip (one win of $B$ becomes a win of $A$) is $1/(10\cdot0.2\cdot0.8)=0.625<\log2$; the other three kinds of Flip damage the boundary gaps by at most $1/(90\cdot\frac19\cdot\frac89)=0.1125$. The first-order test therefore declares $S$ stable at $m=1$. The exact refit after that Flip gives $\hat\theta_B-\hat\theta_C=\operatorname{logit}(1/10)-\operatorname{logit}(1/9)=\log(8/9)<0$. Both estimators exist, since each edge has wins in both directions. Figure~\ref{fig:oneflip} shows the gap along the interpolation between the two data sets.
+\end{Example}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_02_first_order_failure.pdf}
+\caption{Example~\ref{ex:oneflip} (proved, closed form). Gap $\hat\theta_B-\hat\theta_C$ when a fraction $t$ of one win of $B$ is moved to $A$; $t=1$ is one Flip. The first-order prediction (dashed) ends at $\log2-0.625=0.068>0$, the exact refit (solid) at $\log(8/9)=-0.118<0$.\label{fig:oneflip}}
+\end{figure}

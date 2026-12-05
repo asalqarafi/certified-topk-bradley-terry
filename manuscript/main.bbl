@@ -1,0 +1,138 @@
+\begin{thebibliography}{999}
+
+\bibitem[Bradley and Terry(1952)]{bradley1952}
+Bradley, R.A.; Terry, M.E.
+\newblock Rank analysis of incomplete block designs: {I}. The method of paired
+  comparisons.
+\newblock {\em Biometrika} {\bf 1952}, {\em 39},~324--345.
+\newblock {\url{https://doi.org/10.2307/2334029}}.
+
+\bibitem[Ford(1957)]{ford1957}
+Ford, Lester~R., J.
+\newblock Solution of a ranking problem from binary comparisons.
+\newblock {\em The American Mathematical Monthly} {\bf 1957}, {\em 64},~28--33.
+\newblock {\url{https://doi.org/10.2307/2308513}}.
+
+\bibitem[Hunter(2004)]{hunter2004}
+Hunter, D.R.
+\newblock {MM} algorithms for generalized {B}radley--{T}erry models.
+\newblock {\em The Annals of Statistics} {\bf 2004}, {\em 32},~384--406.
+\newblock {\url{https://doi.org/10.1214/aos/1079120141}}.
+
+\bibitem[Huang et~al.(2025)Huang, Shen, Wei, and Broderick]{huang2025dropping}
+Huang, J.Y.; Shen, Y.; Wei, D.; Broderick, T.
+\newblock Dropping just a handful of preferences can change top large language
+  model rankings,  2025,  \href{http://arxiv.org/abs/2508.11847}{{\normalfont
+  [2508.11847]}}.
+\newblock ICLR 2026.
+
+\bibitem[Oyarhoseini et~al.(2026)Oyarhoseini, Lin, and Karimi]{oyarhoseini2026}
+Oyarhoseini, H.; Lin, J.; Karimi, A.H.
+\newblock A unified perturbation framework for analyzing leaderboard stability
+  and manipulation,  2026,  \href{http://arxiv.org/abs/2605.15761}{{\normalfont
+  [2605.15761]}}.
+
+\bibitem[Broderick et~al.(2020)Broderick, Giordano, and
+  Meager]{broderick2020amip}
+Broderick, T.; Giordano, R.; Meager, R.
+\newblock An automatic finite-sample robustness metric: When can dropping a
+  little data make a big difference?,  2020,
+  \href{http://arxiv.org/abs/2011.14999}{{\normalfont [2011.14999]}}.
+
+\bibitem[Rubinstein and Hopkins(2024)]{rubinstein2024auditing}
+Rubinstein, I.; Hopkins, S.B.
+\newblock Robustness auditing for linear regression: To singularity and beyond,
+   2024,  \href{http://arxiv.org/abs/2410.07916}{{\normalfont [2410.07916]}}.
+\newblock ICLR 2025.
+
+\bibitem[McCormick(1999)]{mccormick1999}
+McCormick, S.T.
+\newblock Fast algorithms for parametric scheduling come from extensions to
+  parametric maximum flow.
+\newblock {\em Operations Research} {\bf 1999}, {\em 47},~744--756.
+\newblock {\url{https://doi.org/10.1287/opre.47.5.744}}.
+
+\bibitem[Gusfield and Martel(2002)]{gusfieldmartel2002}
+Gusfield, D.; Martel, C.
+\newblock The structure and complexity of sports elimination numbers.
+\newblock {\em Algorithmica} {\bf 2002}, {\em 32},~73--86.
+\newblock {\url{https://doi.org/10.1007/s00453-001-0074-y}}.
+
+\bibitem[Obraztsova and Elkind(2011)]{obraztsovaelkind2011}
+Obraztsova, S.; Elkind, E.
+\newblock On the complexity of voting manipulation under randomized
+  tie-breaking.
+\newblock In Proceedings of the Proceedings of the Twenty-Second International
+  Joint Conference on Artificial Intelligence (IJCAI 2011),  2011, pp.
+  319--324.
+\newblock {\url{https://doi.org/10.5591/978-1-57735-516-8/IJCAI11-063}}.
+
+\bibitem[Hung and Fithian(2019)]{hungfithian2019}
+Hung, K.; Fithian, W.
+\newblock Rank verification for exponential families.
+\newblock {\em The Annals of Statistics} {\bf 2019}, {\em 47},~758--782.
+\newblock {\url{https://doi.org/10.1214/17-AOS1634}}.
+
+\bibitem[Fan et~al.(2022)Fan, Lou, Wang, and Yu]{fan2022ranking}
+Fan, J.; Lou, Z.; Wang, W.; Yu, M.
+\newblock Ranking inferences based on the top choice of multiway comparisons,
+  2022,  \href{http://arxiv.org/abs/2211.11957}{{\normalfont [2211.11957]}}.
+
+\bibitem[Bach(2010)]{bach2010}
+Bach, F.
+\newblock Self-concordant analysis for logistic regression.
+\newblock {\em Electronic Journal of Statistics} {\bf 2010}, {\em 4},~384--414.
+\newblock {\url{https://doi.org/10.1214/09-EJS521}}.
+
+\bibitem[Wayne(2001)]{wayne2001}
+Wayne, K.D.
+\newblock A new property and a faster algorithm for baseball elimination.
+\newblock {\em SIAM Journal on Discrete Mathematics} {\bf 2001}, {\em
+  14},~223--229.
+\newblock {\url{https://doi.org/10.1137/S0895480198348847}}.
+
+\bibitem[Kern and Paulusma(2004)]{kernpaulusma2004}
+Kern, W.; Paulusma, D.
+\newblock The computational complexity of the elimination problem in
+  generalized sports competitions.
+\newblock {\em Discrete Optimization} {\bf 2004}, {\em 1},~205--214.
+\newblock {\url{https://doi.org/10.1016/j.disopt.2003.12.003}}.
+
+\bibitem[Russell and van Beek(2012)]{russellvanbeek2012}
+Russell, T.; van Beek, P.
+\newblock A hybrid constraint programming and enumeration approach for solving
+  {NHL} playoff qualification and elimination problems.
+\newblock {\em European Journal of Operational Research} {\bf 2012}, {\em
+  218},~819--828.
+\newblock {\url{https://doi.org/10.1016/j.ejor.2011.11.045}}.
+
+\bibitem[Klein and Randi\'c(1993)]{kleinrandic1993}
+Klein, D.J.; Randi\'c, M.
+\newblock Resistance distance.
+\newblock {\em Journal of Mathematical Chemistry} {\bf 1993}, {\em 12},~81--95.
+\newblock {\url{https://doi.org/10.1007/BF01164627}}.
+
+\bibitem[Doyle and Snell(2000)]{doylesnell1984}
+Doyle, P.G.; Snell, J.L.
+\newblock Random Walks and Electric Networks,  2000,
+  \href{http://arxiv.org/abs/math/0001057}{{\normalfont [math/0001057]}}.
+\newblock Originally published by the Mathematical Association of America,
+  1984.
+
+\bibitem[Johansson(2017)]{johansson2017arb}
+Johansson, F.
+\newblock Arb: Efficient arbitrary-precision midpoint-radius interval
+  arithmetic.
+\newblock {\em IEEE Transactions on Computers} {\bf 2017}, {\em
+  66},~1281--1292.
+\newblock {\url{https://doi.org/10.1109/TC.2017.2690633}}.
+
+\bibitem[Christensen et~al.(2015)Christensen, Knudsen, and
+  Larsen]{christensen2015soccer}
+Christensen, J.; Knudsen, A.N.; Larsen, K.S.
+\newblock Soccer is harder than football.
+\newblock {\em International Journal of Foundations of Computer Science} {\bf
+  2015}, {\em 26},~477--486.
+\newblock {\url{https://doi.org/10.1142/S0129054115500264}}.
+
+\end{thebibliography}

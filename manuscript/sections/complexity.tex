@@ -1,0 +1,73 @@
+\section{Balanced Schedules and Computational Complexity}\label{sec:complexity}
+
+\subsection{Round robins with equal multiplicities}
+\begin{Theorem}[Balanced schedules]\label{thm:balanced}
+Let $N_{ij}=q>0$ for all $i\ne j$ and let the estimator exist ($\lambda\ge0$). Then $\operatorname{sgn}(\hat\theta_i-\hat\theta_j)=\operatorname{sgn}(W_i-W_j)$ for all $i,j$.
+\end{Theorem}
+\begin{proof}
+Subtracting the stationarity equations of $i$ and $j$,
+\[
+W_i-W_j=q\Bigl[2\sigma(\hat\theta_i-\hat\theta_j)-1+\sum_{h\notin\{i,j\}}\bigl(\sigma(\hat\theta_i-\hat\theta_h)-\sigma(\hat\theta_j-\hat\theta_h)\bigr)\Bigr]+\lambda(\hat\theta_i-\hat\theta_j).
+\]
+Since $\sigma$ is strictly increasing, every term on the right has the sign of $\hat\theta_i-\hat\theta_j$, and all vanish when $\hat\theta_i=\hat\theta_j$.
+\end{proof}
+
+In a balanced schedule the ranking radius is therefore a combinatorial quantity. For $i\in S$, $j\notin S$, a step on item $(i,j)$ lowers $W_i-W_j$ by $2u$, a step on $(i,z)$ or on $(z,j)$ with $z\notin\{i,j\}$ lowers it by $u$, and no other step lowers it. Let $A_{ij}(m)$ be the sum of the $m$ largest such reductions counted with capacities.
+
+\begin{Corollary}[Exact radii]\label{cor:balancedradius}
+In a balanced schedule, if the estimator exists after every perturbation with $|F|\le m$ (always for $\lambda>0$, and for $\lambda=0$ whenever $m<\kappa_{\mathrm{exist}}$), then
+\[
+\kappa_{\le}=\min_{i\in S,\,j\notin S}\min\{m:A_{ij}(m)\ge W_i-W_j\},\qquad \kappa_{<}=\min_{i\in S,\,j\notin S}\min\{m:A_{ij}(m)>W_i-W_j\}.
+\]
+Both are computable in $O(k(n-k)\,n\log n)$ operations after sorting.
+\end{Corollary}
+\begin{proof}
+By Theorem~\ref{thm:balanced} a tie or a reversal of the pair $(i,j)$ is a tie or a reversal of $W_i-W_j$. Steps on different items act additively on $W_i-W_j$, and choosing the $m$ largest reductions is feasible because capacities are respected item by item.
+\end{proof}
+
+With draws, one match between $a$ and $b$ carries a result $r\in\{0,\frac12,1\}$ for $a$. Changing $r$ to $r'$ costs $2|r'-r|$ half points.
+
+\begin{Proposition}[Half-point interventions]\label{prop:halfpoint}
+Aggregate the half points of all matches between $x$ and $y$ into $w_{xy}$ and take $u=\frac12$. Then the least total cost of match-level changes that produces given aggregated totals $w'$ equals the step count $|F|$ of Section~\ref{sec:setting}. Consequently Theorems~\ref{thm:barrier} and~\ref{thm:damage} with $u=\frac12$ certify the match-level model, and Corollary~\ref{cor:balancedradius} gives its exact radii in balanced schedules.
+\end{Proposition}
+\begin{proof}
+Changing the aggregate $w_{xy}$ by $c$ half points requires changing the match results between $x$ and $y$ by $c$ half points in total, so the cost is at least $c$. Cost $c$ suffices: move half points one at a time on matches whose result is not yet at the limit in the required direction; the capacity $2w_{xy}$ is exactly the number of half points available.
+\end{proof}
+
+\subsection{Fixed sets and guaranteed membership}
+Balanced schedules also locate the complexity boundary. Consider a single round robin with one game per pair, in which some results are fixed and the others are pending. A \emph{completion} fixes all pending results. Two decision problems arise.
+\begin{itemize}
+\item SET-STABLE: given $S$, is $S$ the strict top-$k$ set of every completion?
+\item UNIVERSAL-MEMBER: given a player $x$ and an integer $t$, does every completion satisfy $\#\{v\ne x:\hat\theta_v\ge\hat\theta_x\}\le t-1$? Ties count against $x$.
+\end{itemize}
+
+\begin{Theorem}[Complexity]\label{thm:complexity}
+For single round robins with pending results, restricted to inputs in which the MLE exists for every completion:
+\begin{enumerate}
+\item SET-STABLE is decidable in polynomial time;
+\item UNIVERSAL-MEMBER is coNP-complete when $t$ is part of the input.
+\end{enumerate}
+\end{Theorem}
+\begin{proof}
+(1) By Theorem~\ref{thm:balanced}, $S$ is the strict top-$k$ set of a completion if and only if $W_i>W_j$ for all $i\in S$, $j\notin S$. For a fixed pair the minimum of $W_i-W_j$ over completions assigns every pending game of $i$ as a loss of $i$ and every pending game of $j$ as a win of $j$, the game between them, if pending, to $j$. The $k(n-k)$ minima are computed independently.
+
+(2) A completion with $t$ or more players at or above $x$ is a certificate of a negative answer, checkable in polynomial time by Theorem~\ref{thm:balanced}; hence the problem is in coNP. For hardness we reduce INDEPENDENT SET to the complement. Let $G=(V,E)$ with $v=|V|$ and an integer $t$. Let $d=2v+3$. The players are $x$, one player $p_u$ for each $u\in V$, and a set $Z$ of $d$ auxiliary players. Every pair plays once.
+\begin{itemize}
+\item $x$ beats every auxiliary player and loses to every $p_u$, so $W_x=d$.
+\item The auxiliary players form a regular tournament: player $s$ beats the next $(d-1)/2$ players in cyclic order.
+\item For $\{u,u'\}\in E$ the game between $p_u$ and $p_{u'}$ is pending; every other game between vertex players is fixed arbitrarily. Let $f_u$ be one plus the number of fixed wins of $p_u$ against vertex players.
+\item $p_u$ beats exactly $r_u=d-\deg_G(u)-f_u$ auxiliary players; $1\le f_u+\deg_G(u)\le v<d$ gives $0<r_u<d$.
+\end{itemize}
+Every auxiliary player has at most $(d-1)/2+v<d$ wins, so it stays strictly below $x$ in every completion. A vertex player has $W_{p_u}=d-\deg_G(u)+a_u$, where $a_u$ counts its wins in pending games, so $W_{p_u}\ge W_x$ if and only if $p_u$ wins all its pending games. Two adjacent vertex players cannot both do so, and any independent set $I$ can be given all its pending games. Hence the largest number of players at or above $x$ over all completions is $\alpha(G)$, and $x$ fails guaranteed membership in the top $t$ if and only if $\alpha(G)\ge t$.
+
+It remains to show that the MLE exists in every completion. The auxiliary tournament is strongly connected; $x$ beats every auxiliary player; every $p_u$ beats $x$; every $p_u$ loses to at least one auxiliary player because $r_u<d$. So every player reaches and is reached from $Z$ in the win graph, which is strongly connected, and the MLE exists by Ford's theorem. Theorem~\ref{thm:balanced} then turns the comparisons of wins into comparisons of $\hat\theta$.
+\end{proof}
+
+The combinatorial core of part (2) is known. Deciding whether a team can still finish in position $t$ or better, with $t$ in the input, is NP-complete~\cite{mccormick1999}; the structure and complexity of elimination numbers are studied in~\cite{gusfieldmartel2002}, and the hardness of qualification and elimination questions is recalled in the work on playoff qualification of~\cite{russellvanbeek2012}; and the gadget above follows the Copeland-manipulation construction of Obraztsova and Elkind~\cite{obraztsovaelkind2011}: a distinguished candidate, one candidate per vertex whose deficit equals its degree, and padding candidates. Hardness results for elimination under other scoring rules are given in~\cite{christensen2015soccer}. Theorem~\ref{thm:complexity} is therefore not a new kind of hardness: it is a specialisation of established hardness phenomena in sports ranking and tournament completion to the BT estimator. What it adds is that the distinction between parts (1) and (2) holds within the Bradley--Terry framework under three additional conditions: one game per pair, an MLE that exists and is unique in every completion, and an explicitly adversarial tie convention, all linked to win totals by Theorem~\ref{thm:balanced}. The contrast shows that the difficulty comes from guaranteed membership with $t$ in the input, not from the fixed-set question that the audit answers.
+
+Figure~\ref{fig:gadget} shows the reduction on the cycle with six vertices.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig_08_gadget.pdf}
+\caption{Reduction of Theorem~\ref{thm:complexity} on the six-cycle (exact enumeration, computer-certified). (\textbf{a}) The graph $G=C_6$; filled vertices form the independent set $\{p_1,p_3,p_5\}$. (\textbf{b}) The maximum number of vertex players at or above $x$ over all $2^6=64$ completions of the pending games equals the independence number $\alpha=3$.\label{fig:gadget}}
+\end{figure}

@@ -1,0 +1,206 @@
+{
+ "teams": [
+  "Arsenal",
+  "Aston Villa",
+  "Bournemouth",
+  "Brentford",
+  "Brighton",
+  "Burnley",
+  "Chelsea",
+  "Crystal Palace",
+  "Everton",
+  "Fulham",
+  "Liverpool",
+  "Luton",
+  "Man City",
+  "Man United",
+  "Newcastle",
+  "Nott'm Forest",
+  "Sheffield United",
+  "Tottenham",
+  "West Ham",
+  "Wolves"
+ ],
+ "snapshots": [
+  {
+   "G": 100,
+   "top": [
+    "Tottenham",
+    "Arsenal",
+    "Liverpool",
+    "Man City",
+    "Aston Villa",
+    "Brighton"
+   ],
+   "theta_top6": [
+    2.612,
+    2.128,
+    1.858,
+    1.578,
+    1.156,
+    0.733
+   ],
+   "S": [
+    "Arsenal",
+    "Liverpool",
+    "Man City",
+    "Tottenham"
+   ],
+   "gap_k_k1": 0.4223021317692177,
+   "r_ellipsoid": 5.490312122789209,
+   "cert_ellipsoid": -6.72683616966489,
+   "cert_pairwise_unadjusted": -1.9754524397958015,
+   "cert_bonferroni_kn-k": -3.7075908352483014
+  },
+  {
+   "G": 150,
+   "top": [
+    "Liverpool",
+    "Arsenal",
+    "Aston Villa",
+    "Man City",
+    "Tottenham",
+    "Newcastle"
+   ],
+   "theta_top6": [
+    1.509,
+    1.502,
+    1.113,
+    1.11,
+    0.642,
+    0.588
+   ],
+   "S": [
+    "Arsenal",
+    "Aston Villa",
+    "Liverpool",
+    "Man City"
+   ],
+   "gap_k_k1": 0.4681438527603621,
+   "r_ellipsoid": 5.490312122789209,
+   "cert_ellipsoid": -4.0794560790051495,
+   "cert_pairwise_unadjusted": -1.1533179848950903,
+   "cert_bonferroni_kn-k": -2.313205748661721
+  },
+  {
+   "G": 190,
+   "top": [
+    "Liverpool",
+    "Arsenal",
+    "Man City",
+    "Aston Villa",
+    "Tottenham",
+    "West Ham"
+   ],
+   "theta_top6": [
+    1.406,
+    1.109,
+    1.062,
+    0.994,
+    0.714,
+    0.471
+   ],
+   "S": [
+    "Arsenal",
+    "Aston Villa",
+    "Liverpool",
+    "Man City"
+   ],
+   "gap_k_k1": 0.2797747247190743,
+   "r_ellipsoid": 5.490312122789209,
+   "cert_ellipsoid": -3.6808042381863633,
+   "cert_pairwise_unadjusted": -1.126258057709299,
+   "cert_bonferroni_kn-k": -2.130147851637214
+  },
+  {
+   "G": 250,
+   "top": [
+    "Liverpool",
+    "Man City",
+    "Arsenal",
+    "Aston Villa",
+    "Tottenham",
+    "Man United"
+   ],
+   "theta_top6": [
+    1.475,
+    1.23,
+    1.199,
+    0.716,
+    0.693,
+    0.438
+   ],
+   "S": [
+    "Arsenal",
+    "Aston Villa",
+    "Liverpool",
+    "Man City"
+   ],
+   "gap_k_k1": 0.022293472245747625,
+   "r_ellipsoid": 5.490312122789209,
+   "cert_ellipsoid": -3.3959416274727943,
+   "cert_pairwise_unadjusted": -1.1979682426265676,
+   "cert_bonferroni_kn-k": -2.0692198213881725
+  },
+  {
+   "G": 300,
+   "top": [
+    "Liverpool",
+    "Man City",
+    "Arsenal",
+    "Aston Villa",
+    "Tottenham",
+    "Man United"
+   ],
+   "theta_top6": [
+    1.554,
+    1.354,
+    1.333,
+    0.712,
+    0.674,
+    0.289
+   ],
+   "S": [
+    "Arsenal",
+    "Aston Villa",
+    "Liverpool",
+    "Man City"
+   ],
+   "gap_k_k1": 0.03793559661999246,
+   "r_ellipsoid": 5.490312122789209,
+   "cert_ellipsoid": -3.041778611872144,
+   "cert_pairwise_unadjusted": -1.0614789350723095,
+   "cert_bonferroni_kn-k": -1.8464471388404635
+  },
+  {
+   "G": 380,
+   "top": [
+    "Man City",
+    "Arsenal",
+    "Liverpool",
+    "Aston Villa",
+    "Tottenham",
+    "Chelsea"
+   ],
+   "theta_top6": [
+    1.664,
+    1.489,
+    1.251,
+    0.579,
+    0.458,
+    0.399
+   ],
+   "S": [
+    "Arsenal",
+    "Aston Villa",
+    "Liverpool",
+    "Man City"
+   ],
+   "gap_k_k1": 0.1210917193301122,
+   "r_ellipsoid": 5.490312122789209,
+   "cert_ellipsoid": -2.581859118753956,
+   "cert_pairwise_unadjusted": -0.8438236035415095,
+   "cert_bonferroni_kn-k": -1.5327610570214223
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "kappa_exist_halfpoints": 13,
+ "rows": [
+  {
+   "lam": 0.0,
+   "k": 1,
+   "S": [
+    "Man City"
+   ],
+   "margin": 0.17499888476909597,
+   "t2b": 0,
+   "cert2": 0,
+   "cert2_look1": 0,
+   "first_order": 1,
+   "greedy_attack": 1,
+   "near_tie_in_attack": [
+    0.0
+   ]
+  },
+  {
+   "lam": 0.0,
+   "k": 4,
+   "S": [
+    "Arsenal",
+    "Aston Villa",
+    "Liverpool",
+    "Man City"
+   ],
+   "margin": 0.1210917193301122,
+   "t2b": 0,
+   "cert2": 0,
+   "cert2_look1": 0,
+   "first_order": 1,
+   "greedy_attack": 1,
+   "near_tie_in_attack": [
+    0.0
+   ]
+  },
+  {
+   "lam": 0.0,
+   "k": 17,
+   "S": [
+    "Burnley",
+    "Luton",
+    "Sheffield United"
+   ],
+   "margin": 0.45685550403392816,
+   "t2b": 2,
+   "cert2": 2,
+   "cert2_look1": 3,
+   "first_order": 5,
+   "greedy_attack": 5,
+   "near_tie_in_attack": [
+    -4.440892098500626e-16
+   ]
+  },
+  {
+   "lam": 0.5,
+   "k": 1,
+   "S": [
+    "Man City"
+   ],
+   "margin": 0.14975092796948797,
+   "t2b": 0,
+   "cert2": 0,
+   "cert2_look1": 0,
+   "first_order": 1,
+   "greedy_attack": 1,
+   "near_tie_in_attack": [
+    -4.440892098500626e-16
+   ]
+  },
+  {
+   "lam": 0.5,
+   "k": 4,
+   "S": [
+    "Arsenal",
+    "Aston Villa",
+    "Liverpool",
+    "Man City"
+   ],
+   "margin": 0.11144319639503503,
+   "t2b": 0,
+   "cert2": 0,
+   "cert2_look1": 0,
+   "first_order": 1,
+   "greedy_attack": 1,
+   "near_tie_in_attack": [
+    -1.1102230246251565e-16
+   ]
+  },
+  {
+   "lam": 0.5,
+   "k": 17,
+   "S": [
+    "Burnley",
+    "Luton",
+    "Sheffield United"
+   ],
+   "margin": 0.4157384097089405,
+   "t2b": 2,
+   "cert2": 2,
+   "cert2_look1": 3,
+   "first_order": 5,
+   "greedy_attack": 5,
+   "near_tie_in_attack": [
+    -3.3306690738754696e-16
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.blg
+manuscript/build.log

@@ -1,0 +1,32 @@
+\section{Model, Interventions and Stability Radii}\label{sec:setting}
+
+\subsection{The Bradley--Terry estimator}
+Players are indexed by $[n]=\{1,\dots,n\}$. A data set $\mathcal D=(N,w)$ consists of a symmetric schedule $N\in\mathbb Z_{\ge0}^{n\times n}$ with zero diagonal, where $N_{ij}$ is the number of games between $i$ and $j$, and a win matrix $w$ with $w_{ij}\ge0$ and $w_{ij}+w_{ji}=N_{ij}$. Draws are counted as half wins, so $w_{ij}\in\frac12\mathbb Z$. The total of player $i$ is $W_i=\sum_j w_{ij}$. The comparison graph has an edge $e=\{a,b\}$ whenever $N_{ab}>0$; we write $E$ for its edge set and $b_{ab}=e_a-e_b$. Let $\sigma(x)=1/(1+e^{-x})$ and
+\begin{equation}\label{eq:loss}
+f_{\lambda}(\theta)=\sum_{a<b}N_{ab}\log\bigl(e^{\theta_a}+e^{\theta_b}\bigr)-W^{\top}\theta+\frac{\lambda}{2}\|\theta\|_2^2,\qquad \lambda\ge0 .
+\end{equation}
+For $\lambda=0$ the function is invariant under $\theta\mapsto\theta+c\mathbf 1$ and is minimised over $\mathcal H=\{\theta:\mathbf 1^{\top}\theta=0\}$; the minimiser, when it exists, is the maximum-likelihood estimator (MLE)~\cite{bradley1952}. By Ford's theorem~\cite{ford1957} the MLE exists and is unique if and only if the directed graph with an arc $a\to b$ for every $w_{ab}>0$ is strongly connected. For $\lambda>0$ the minimiser $\hat\theta_\lambda$ of~\eqref{eq:loss} always exists, is unique, and lies in $\mathcal H$ (sum the stationarity equations). The Hessian is
+\begin{equation}\label{eq:hessian}
+H(\theta)=L(\theta)+\lambda I,\qquad L(\theta)=\sum_{\{a,b\}\in E}N_{ab}\,\sigma'(\theta_a-\theta_b)\,b_{ab}b_{ab}^{\top},
+\end{equation}
+a weighted graph Laplacian with conductances $c_{ab}(\theta)=N_{ab}\sigma'(\theta_a-\theta_b)$, plus $\lambda I$. For a positive definite (on $\mathcal H$ when $\lambda=0$) matrix $H$ of this form, the \emph{effective resistance}~\cite{kleinrandic1993,doylesnell1984} of a pair is $R_{xy}(H)=b_{xy}^{\top}H^{-1}b_{xy}$, the inverse being taken on $\mathcal H$ when $\lambda=0$ (equivalently, with one node grounded).
+
+\subsection{Interventions}
+An \emph{elementary step} of size $u>0$ on an ordered pair $(x,y)$ with $w_{xy}\ge u$ replaces $w_{xy}$ by $w_{xy}-u$ and $w_{yx}$ by $w_{yx}+u$; the schedule is unchanged and $W$ changes by $u\,b_{yx}$. With binary outcomes and $u=1$ a step is a \emph{Flip} of one result. With draws and $u=\frac12$ a step moves one half point of one match (a win becomes a draw, or a draw becomes a loss); a win becomes a loss after two steps on the same match (Proposition~\ref{prop:halfpoint}). The \emph{items} are the ordered pairs $(x,y)$ with $w_{xy}>0$; item $(x,y)$ has capacity $w_{xy}/u$. A \emph{perturbation} is a multiset $F$ of items in which $(x,y)$ appears at most $w_{xy}/u$ times and never together with $(y,x)$; applying all its steps gives $\mathcal D_F$, and $|F|$ is the number of steps. Every data set $\mathcal D'$ with the same schedule and $w'-w\in u\mathbb Z^{n\times n}$ equals $\mathcal D_F$ for exactly one perturbation, with $|F|=\sum_{x<y}|w'_{xy}-w_{xy}|/u$, and $|F|$ is the least number of steps that turns $\mathcal D$ into $\mathcal D'$ when steps are applied one at a time. Budgets are therefore counted in steps, and a statement about all perturbations with $|F|\le m$ is a statement about all data sets within $m$ sequential steps. Deleting or adding games changes $N$ and is not covered by the barrier theorem; Section~\ref{sec:discussion} returns to this point.
+
+\subsection{Stability and the two radii}
+A set $S\subset[n]$ with $|S|=k$ is the \emph{strict} top-$k$ set of $\theta$ if $\min_{i\in S,\,j\notin S}(\theta_i-\theta_j)>0$; a tie on the boundary means that $S$ is not the unique top-$k$ set. Let $E(F)$ denote the event that the estimator of $\mathcal D_F$ exists (always true for $\lambda>0$). For $\rho\ge0$ let
+\begin{equation}\label{eq:GS}
+G_S(F)=\min_{i\in S,\,j\notin S}\Bigl[\hat\theta_i(\mathcal D_F)-\hat\theta_j(\mathcal D_F)-\rho\sqrt{R_{ij}\bigl(H(\hat\theta(\mathcal D_F))\bigr)}\Bigr].
+\end{equation}
+The \emph{ranking radius} and the \emph{existence radius} of $S$ are
+\begin{equation}\label{eq:radii}
+\kappa_{\mathrm{rank}}(S)=\min\{|F|:E(F),\ G_S(F)\le0\},\qquad \kappa_{\mathrm{exist}}=\min\{|F|:\neg E(F)\},
+\end{equation}
+with $\min\varnothing=+\infty$. The set $S$ is \emph{stable at budget $m$} if $\kappa_{\mathrm{rank}}(S)>m$. The main text uses $\rho=0$; Proposition~\ref{prop:ellipsoid} explains the role of $\rho>0$ as a deterministic parameter region, without any coverage claim. In balanced schedules we also use $\kappa_{<}$, the least budget that produces a \emph{strict} reversal; $\kappa_{\mathrm{rank}}=\kappa_{\le}$ is the least budget that produces a tie or a reversal.
+
+\begin{Remark}[Three robustness notions]\label{rem:notions}
+The definitions above separate three problems. (i) \emph{Stability conditional on existence}: $\kappa_{\mathrm{rank}}(S)>m$ for the MLE, where perturbations that destroy the MLE are not counted as breaking $S$. (ii) \emph{Unconditional stability} of the MLE: $\min\{\kappa_{\mathrm{rank}}(S),\kappa_{\mathrm{exist}}\}>m$, so that every data set within $m$ steps has an MLE and the same strict top-$k$ set. (iii) \emph{Stability of the ridge estimator}, $\lambda>0$, for which existence is automatic and (i) and (ii) coincide. Each problem comes in two units: Flip steps ($u=1$, binary outcomes) and half-point steps ($u=\frac12$, outcomes with draws); a witness is a perturbation counted in the same unit. Budgets and radii in different units are not comparable.
+\end{Remark}
+
+An audit at budget $m$ returns STABLE together with a certificate that $\kappa_{\mathrm{rank}}(S)>m$, UNSTABLE together with an explicit perturbation $F$, $|F|\le m$, with $E(F)$ and $G_S(F)\le0$, or UNDECIDED. STABLE does not assert that the MLE exists after every perturbation; that is the separate statement $\kappa_{\mathrm{exist}}>m$, computed exactly by Proposition~\ref{prop:exist}.

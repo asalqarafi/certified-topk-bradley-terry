@@ -1,0 +1,2 @@
+wrote cert_mlb810_ridge_k1_m2.json.gz children 388
+{"file": "cert_mlb810_ridge_k1_m2.json.gz", "method": "t4_look1", "m": 2, "S": ["TBA"], "players": 30, "games": 810.0, "branches_checked": 388, "verdict": "VERIFIED", "detail": "ok", "cpu_s": 117.95}

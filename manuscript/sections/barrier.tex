@@ -1,0 +1,82 @@
+\section{Edge-Barrier Certificates}\label{sec:barrier}
+
+The certificate of Theorem~\ref{thm:t2b} controls all edges through one scalar. This section replaces the scalar by one bound per edge and closes the argument with a fixed-point inequality.
+
+\subsection{Electrical transfer}
+\begin{Lemma}[Transfer bound]\label{lem:transfer}
+Let $H=L+\lambda I$ with $L$ a Laplacian with positive conductances on a connected graph and $\lambda\ge0$ (inverse on $\mathcal H$ if $\lambda=0$). For all ordered pairs $e=(x,y)$ and $f=(a,b)$,
+\[
+|b_e^{\top}H^{-1}b_f|\le\min\{R_e,R_f\},\qquad R_e=b_e^{\top}H^{-1}b_e .
+\]
+\end{Lemma}
+\begin{proof}
+Let $p=H^{-1}b_f$, the potential when a unit current enters at $a$ and leaves at $b$ (with an extra conductance $\lambda$ from every vertex to a ground at potential $0$ if $\lambda>0$). At a vertex $v\notin\{a,b\}$, $(\lambda+\sum_zc_{vz})p_v=\sum_zc_{vz}p_z$, so $p$ has no strict interior extremum of the wrong sign; since $(Hp)_a=1>0$ and $(Hp)_b=-1<0$, the maximum of $p$ is $p_a$ and the minimum is $p_b$. Hence $|p_x-p_y|\le p_a-p_b=R_f$. Symmetry of $H^{-1}$ and the same argument with $e$ as source give $R_e$.
+\end{proof}
+The bound $\sqrt{R_eR_f}$ from Cauchy--Schwarz is never smaller than $\min\{R_e,R_f\}$, so it is not needed.
+
+\subsection{The barrier operator}
+Let $\hat g_e=b_e^{\top}\hat\theta$ for $e\in E$ and let $D=(D_e)_{e\in E}\ge0$. Define lower conductances, the lower Hessian and its resistances,
+\begin{equation}\label{eq:lower}
+\begin{gathered}
+c^-_e(D)=N_e\,\sigma'\bigl(|\hat g_e|+D_e\bigr),\qquad H^-(D)=\sum_{e\in E}c^-_e(D)\,b_eb_e^{\top}+\lambda I,\\
+R^-_e(D)=b_e^{\top}H^-(D)^{-1}b_e,
+\end{gathered}
+\end{equation}
+and the barrier operator, for budget $m$ and step size $u$,
+\begin{equation}\label{eq:phi}
+\Phi_m(D)_e=u\max_{|F|\le m}\sum_{f\in F}\min\{R^-_e(D),R^-_f(D)\},\qquad e\in E,
+\end{equation}
+where the maximum runs over multisets of items within their capacities; it equals $u$ times the sum of the $m$ largest values $\min\{R^-_e(D),R^-_f(D)\}$ counted with capacities.
+
+\begin{Theorem}[Barrier certificate]\label{thm:barrier}
+Assume the comparison graph is connected and the estimator of $\mathcal D$ exists. Let $D\ge0$ be finite with
+\begin{equation}\label{eq:B2}
+\Phi_m(D)\le D\quad\text{componentwise}.
+\end{equation}
+Let $F$ be a perturbation with $|F|\le m$ whose estimator exists, and let $\theta_F(t)$ be the estimator of the data with totals $W+t\,\Delta W_F$, $t\in[0,1]$. Then $|b_e^{\top}(\theta_F(t)-\hat\theta)|\le D_e$ for all $e\in E$ and $t\in[0,1]$, and $H(\theta_F(t))\succeq H^-(D)$.
+\end{Theorem}
+\begin{proof}
+\emph{The path exists.} For $\lambda>0$ by strong convexity. For $\lambda=0$, the win weights at $0<t<1$ are convex combinations of those of $\mathcal D$ and $\mathcal D_F$, with the support of $\mathcal D$ included, so the directed win graph stays strongly connected and the MLE exists; it depends smoothly on $t$ because $H$ is positive definite on $\mathcal H$.
+
+\emph{Exact dynamics.} Differentiating stationarity, $\theta_F'(t)=H(\theta_F(t))^{-1}\Delta W_F$ with $\Delta W_F=\sum_{f\in F}u\,s_fb_f$, $s_f=\pm1$. Let $z_e(t)=b_e^{\top}(\theta_F(t)-\hat\theta)$, so $z_e'(t)=\sum_{f\in F}u\,s_f\,b_e^{\top}H(\theta_F(t))^{-1}b_f$.
+
+\emph{Inside the barrier.} If $|z_{e'}(t)|\le D_{e'}$ for all $e'$, then $|b_{e'}^{\top}\theta_F(t)|\le|\hat g_{e'}|+D_{e'}$; since $\sigma'$ decreases in $|x|$, $H(\theta_F(t))\succeq H^-(D)$ and, by monotonicity of the inverse, $R_{e'}(H(\theta_F(t)))\le R^-_{e'}(D)$ for every pair. Lemma~\ref{lem:transfer} gives $|z_e'(t)|\le u\sum_{f\in F}\min\{R^-_e,R^-_f\}\le\Phi_m(D)_e\le D_e$.
+
+\emph{First exit.} If $m=0$ there is nothing to prove; otherwise every component of a solution of~\eqref{eq:B2} is positive. Let $\tau$ be the first time at which some $|z_e|$ reaches $D_e$. On $[0,\tau]$ the previous step applies, so $|z_e(t)|\le tD_e$; if $\tau<1$ then $|z_e(\tau)|\le\tau D_e<D_e$ for all $e$, a contradiction. Hence no component leaves the barrier before $t=1$, and by continuity the bound holds at $t=1$.
+\end{proof}
+
+\begin{Proposition}[Fixed points]\label{prop:fixedpoint}
+$\Phi_m$ is continuous and monotone: $D\le D'$ implies $\Phi_m(D)\le\Phi_m(D')$. If some finite $\bar D$ satisfies~\eqref{eq:B2}, the iteration $D^{(0)}=0$, $D^{(r+1)}=\Phi_m(D^{(r)})$ is non-decreasing, bounded by $\bar D$, and converges to the least non-negative fixed point. For the ridge estimator ($\lambda>0$) the constant vector $\bar D_e=2mu/\lambda$ satisfies~\eqref{eq:B2}; hence the least fixed point exists and is at most $2mu/\lambda$ componentwise.
+\end{Proposition}
+\begin{proof}
+Increasing $D$ decreases every $c^-_e$, so $H^-(D)$ decreases in the Loewner order and every $R^-$ increases; $\min$ and sums of the $m$ largest preserve monotonicity, and continuity follows from that of matrix inversion on positive definite matrices. Induction gives $D^{(r)}\le D^{(r+1)}$ and $D^{(r)}\le\bar D$, and the same induction gives $D^{(r)}\le Q$ for any fixed point $Q\ge0$, so the limit is the least fixed point. For $\lambda>0$, $H^-(D)\succeq\lambda I$ gives $R^-_e(D)\le\|b_e\|^2/\lambda=2/\lambda$ for every $D$, so $\Phi_m(D)\le 2mu/\lambda$.
+\end{proof}
+
+For the unregularised MLE no general supersolution is known; the Kleene iteration may diverge, and then Theorem~\ref{thm:barrier} gives no certificate. A verified supersolution does not have to be the least fixed point. Every vector that satisfies~\eqref{eq:B2} yields a valid certificate, but a large barrier weakens the damage bound below. Section~\ref{sec:results} reports instances in which the fixed point of $\Phi_m$ is not unique.
+
+\subsection{Second-order damage}
+\begin{Lemma}[Spectral comparison with a free reference]\label{lem:spectral}
+Let $H_{\mathrm{ref}}$ be positive definite (on $\mathcal H$ if $\lambda=0$) and $0<\rho^-\le1\le\rho^+$ with $\rho^-H_{\mathrm{ref}}\preceq H'\preceq\rho^+H_{\mathrm{ref}}$. With $R^{\mathrm{ref}}_e=b_e^{\top}H_{\mathrm{ref}}^{-1}b_e$ and $\kappa=\max\{1/\rho^--1,\,1-1/\rho^+\}$,
+\[
+\bigl|b_e^{\top}(H'^{-1}-H_{\mathrm{ref}}^{-1})b_f\bigr|\le\kappa\sqrt{R^{\mathrm{ref}}_eR^{\mathrm{ref}}_f}.
+\]
+\end{Lemma}
+\begin{proof}
+With $A=H_{\mathrm{ref}}^{-1/2}H'H_{\mathrm{ref}}^{-1/2}$ we have $\rho^-I\preceq A\preceq\rho^+I$, so the eigenvalues of $A^{-1}-I$ lie in $[1/\rho^+-1,1/\rho^--1]$ and $\|A^{-1}-I\|_2\le\kappa$. Since $H'^{-1}-H_{\mathrm{ref}}^{-1}=H_{\mathrm{ref}}^{-1/2}(A^{-1}-I)H_{\mathrm{ref}}^{-1/2}$, Cauchy--Schwarz gives the claim.
+\end{proof}
+If $H_{\mathrm{ref}}=\sum_ec^{\mathrm{ref}}_eb_eb_e^{\top}+\lambda I$ with positive conductances, any $\rho^-\le\min\{1,\min_ec^-_e/c^{\mathrm{ref}}_e\}$ and $\rho^+\ge\max\{1,\max_ec^+_e/c^{\mathrm{ref}}_e\}$ are admissible, where $c^+_e(D)=N_e\sigma'(\max\{0,|\hat g_e|-D_e\})$; inside the barrier $c^-_e\le c_e(\theta_F(t))\le c^+_e$.
+
+\begin{Theorem}[Certified damage]\label{thm:damage}
+Let $D$ satisfy~\eqref{eq:B2}, let $H_{\mathrm{ref}},\rho^\pm,\kappa$ be as above, and for $i\in S$, $j\notin S$ and an item $f=(x,y)$ (a step moves $u$ from $x$ to $y$) let
+\[
+d_{ij,f}=\min\Bigl\{\bigl(b_{ij}^{\top}H_{\mathrm{ref}}^{-1}b_{xy}+\kappa\sqrt{R^{\mathrm{ref}}_{ij}R^{\mathrm{ref}}_{xy}}\bigr)_+,\ R^-_{ij}(D),\ R^-_{xy}(D)\Bigr\},
+\]
+and $\mathcal D_{ij}(m)$ the sum of the $m$ largest values $u\,d_{ij,f}$ counted with capacities. Then every perturbation with $|F|\le m$ and existing estimator satisfies $\hat\theta_i(\mathcal D_F)-\hat\theta_j(\mathcal D_F)\ge\hat\theta_i-\hat\theta_j-\mathcal D_{ij}(m)$ and $R_{ij}(H(\hat\theta(\mathcal D_F)))\le R^-_{ij}(D)$. In particular $S$ is stable at budget $m$ if
+\begin{equation}\label{eq:D3}
+\hat\theta_i-\hat\theta_j>\mathcal D_{ij}(m)+\rho\sqrt{R^-_{ij}(D)}\qquad\text{for all }i\in S,\ j\notin S.
+\end{equation}
+\end{Theorem}
+\begin{proof}
+By Theorem~\ref{thm:barrier}, $b_{ij}^{\top}(\theta_F(1)-\hat\theta)=\sum_{f\in F}u\,s_f\int_0^1b_{ij}^{\top}H(\theta_F(t))^{-1}b_f\,dt$ and $\rho^-H_{\mathrm{ref}}\preceq H(\theta_F(t))\preceq\rho^+H_{\mathrm{ref}}$ on the whole path. For the step $f$ moving $u$ from $x$ to $y$, the decrease of the gap is $u\int_0^1b_{ij}^{\top}H(\theta_F(t))^{-1}b_{xy}\,dt$; Lemma~\ref{lem:spectral} bounds it by $u$ times the first term of $d_{ij,f}$, and Lemma~\ref{lem:transfer} with $R(H(\theta_F(t)))\le R^-(D)$ by $u$ times each of the other two. A minimum of valid upper bounds is a valid upper bound; summing over at most $m$ steps gives the damage bound, and Proposition~\ref{prop:ellipsoid} gives~\eqref{eq:D3}.
+\end{proof}
+Theorems~\ref{thm:barrier} and~\ref{thm:damage} require only that the matrices in~\eqref{eq:lower} are built from \emph{lower} bounds of the true conductances. Section~\ref{sec:verify} uses this to verify certificates without knowing $\hat\theta$ exactly.

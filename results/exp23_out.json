@@ -1,0 +1,53 @@
+{
+ "N": [
+  [
+   0.0,
+   10.0,
+   90.0
+  ],
+  [
+   10.0,
+   0.0,
+   0.0
+  ],
+  [
+   90.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "Wm": [
+  [
+   0.0,
+   8.0,
+   80.0
+  ],
+  [
+   2.0,
+   0.0,
+   0.0
+  ],
+  [
+   10.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "S": [
+  0,
+  1
+ ],
+ "gap_BC_exact": "log 2",
+ "first_order_worst_margin_one_flip": 0.06814718055994531,
+ "first_order_damage_B_to_A": 0.625,
+ "gap_BC_after_flip_exact": "logit(1/10) - logit(1/9) = log(1/9) - log(1/8) = log(8/9)",
+ "gap_BC_after_flip": -0.11778303565638346,
+ "original_topk_certified": [
+  true,
+  "ok"
+ ],
+ "flipped_gap_certainly_negative": [
+  true,
+  "pair (1,2) certainly reversed"
+ ]
+}

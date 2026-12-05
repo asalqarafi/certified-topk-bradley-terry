@@ -1,0 +1,34 @@
+[OK] Ex.1 gap = log 2 
+[OK] Ex.1 first-order damages 5/8 and 9/80 
+[OK] Ex.1 first-order margin log2 - 5/8 = 0.068 > 0 
+[OK] Ex.1 refit after Flip = log(8/9) = -0.118 < 0 
+[OK] Ex.1 numbers printed 
+[OK] Ex.1 rigorous checks stored (exp23) 
+[OK] EPL: 380 matches, double round robin (N_ij = 2) 
+[OK] EPL: half-point totals 63, 61, 58, 48, 46 ... 13 
+[OK] EPL exact radii (1,2), (1,2), (5,6) {1: (1, 2), 4: (1, 2), 17: (5, 6)}
+[OK] EPL kappa_exist = 13 half points (max-flow min dicut; equals stored value) min dicut 13
+[OK] EPL: kappa_exist > 6 so every perturbation in the radii has an MLE 
+[OK] EPL full-season certificates k=17: 2, 2, 3 (verified) 
+[OK] Gadget C6: 64 completions, round robin, MLE exists in all, max = alpha = 3 
+[OK] Table 1 and text: random benchmark counts 
+[OK] Table 1 rows printed 
+[OK] BT-18: supersolution 100/100, <=77 iterations, same m in 98, limits 7.92/7.83 
+[OK] Table 2 and 40/72/87 of 120 
+[OK] CPU medians n=12 (1.2/1.0 ms, 15.5/14.0 ms, 0.58/0.50 s, 1.6/1.4 s) and games 392/866 {0.0: (1.2, 15.5, 0.58, 1.6), 0.5: (1.0, 14.0, 0.5, 1.4)}
+[OK] 440 instances, all centres enclosed, radii 10^-15.2..10^-9.4, 220 verified T4 claims, max witness 36 
+[OK] Table 3, 42 configurations, 17 nontrivial in Figure 11, all sports claims verified claims 46
+[OK] MLB 810 ridge k=1: T4 1, T4+R 2, verified attack 3 
+[OK] BT-22 certificate: 30 clubs, 810 games, 220 edges, 388 branches, VERIFIED, 118 s 
+[OK] 63 small instances: dicut = enumeration 63/63, rank<exist 18, rank>=exist 45 
+[OK] abstract <= 200 words, no citations; 3-10 keywords; MSC present 195 words, 8 keywords
+[OK] 11 figures, each cited with Figure~\ref before it appears 
+[OK] every included figure (PDF+PNG), script and section file exists 11 figures, 9 inputs
+[OK] every figure caption states its evidence level 
+[OK] all citations defined; every bib entry has a DOI or arXiv id 20 cited / 20 entries
+[OK] all \ref targets exist set()
+[OK] no forbidden terms in manuscript []
+[OK] no file or directory name contains 13 []
+[OK] Retrosheet notice and football-data source in data statement 
+[OK] GenAI declaration names Claude and ChatGPT 
+ALL OK

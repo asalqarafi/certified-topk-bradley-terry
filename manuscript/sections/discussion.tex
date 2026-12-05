@@ -1,0 +1,20 @@
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{What the certificates measure.} A STABLE answer at budget $m$ states that no data set within $m$ result changes, among those with an estimator, ties or reverses a boundary pair. It does not say that the ranking is statistically reliable: a set can be stable at a large budget and still have overlapping confidence statements~\cite{hungfithian2019,fan2022ranking}, and conversely. The two notions answer different questions, and the radius is useful precisely because it is measured in the unit of the data, one result.
+
+\paragraph{Why the barrier helps.} Theorem~\ref{thm:t2b} bounds every edge by the worst edge, through the constant $C$, so one poorly connected pair weakens the bound everywhere. Theorem~\ref{thm:barrier} lets each edge carry its own bound and couples them only through effective resistances, and Lemma~\ref{lem:transfer} removes the geometric-mean term that Cauchy--Schwarz would introduce. Tables~\ref{tab:scale} and~\ref{tab:sports} show the effect on irregular schedules: the barrier certificate determines the radius in 72 of 120 ridge instances, against 40 for the scalar certificate.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item The certificates are sufficient conditions. On the full Premier League season they certify 3 half-point steps for the relegation boundary, while the exact radius is 5; the gap is a property of the bounds, which ignore that many items cannot act together.
+\item For the unregularised MLE no general supersolution of~\eqref{eq:B2} is known, and the Kleene iteration may diverge. Ridge has the explicit supersolution of Proposition~\ref{prop:fixedpoint}.
+\item Branching costs one refit and one barrier per item. It is the most expensive component, and only one level of branching was implemented.
+\item The greedy attack is a heuristic. Undecided instances may have a radius anywhere between the certificate and the witness.
+\item Deleting or adding games changes the schedule and is not covered by Theorem~\ref{thm:barrier}. Adapting the barrier to such changes requires bounding conductances that appear or disappear, which we have not done.
+\item Exact ties are a real phenomenon in sports data: two Premier League witnesses tie in floating point and were left unverified. Theorem~\ref{thm:balanced} settles ties exactly only for balanced schedules.
+\end{itemize}
+
+\paragraph{Scope of the complexity result.} Theorem~\ref{thm:complexity} concerns pending results in a single round robin, which is the setting of clinching and elimination. It does not settle the complexity of computing $\kappa_{\mathrm{rank}}$ for a fixed set under Flip budgets in irregular schedules, where Theorem~\ref{thm:balanced} is not available; we state this as an open problem.
+
+\section{Conclusions}\label{sec:conclusions}
+The Bradley--Terry likelihood has a Laplacian Hessian, and this structure gives a certificate for top-$k$ stability that covers every perturbation within a budget of result changes. The certificate is a vector of edge barriers satisfying a fixed-point inequality whose operator is built from effective resistances. Second-order damage bounds and one level of exact branching turn it into an audit with three outputs, and an independent verifier in ball arithmetic re-proves every claim from the data. In balanced round robins the radii are combinatorial and exact. Guaranteed membership with a position in the input is coNP-complete even there, by a transfer of known elimination and Copeland reductions. On 440 random instances and on Major League Baseball and Premier League data, the verifier confirmed every STABLE claim of the floating-point producer and every attack witness except two exact ties, and the barrier certificates determined the radius in many irregular instances in which the scalar certificate did not.
